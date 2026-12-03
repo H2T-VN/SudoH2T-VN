@@ -1,5 +1,6 @@
 import importlib.metadata
 import os
+from pathlib import Path
 
 from fastapi import APIRouter, Request
 
@@ -9,7 +10,23 @@ from api.schemas import HealthData
 router = APIRouter(tags=["health"])
 
 
+def _cgroup_memory() -> tuple[float, float] | None:
+    """Container limit/usage (cgroup v2) so the value reflects the instance, not the host machine."""
+    try:
+        limit = Path("/sys/fs/cgroup/memory.max").read_text().strip()
+        used = int(Path("/sys/fs/cgroup/memory.current").read_text().strip())
+        if limit == "max":
+            return None
+        return used / 1024**2, int(limit) / 1024**2
+    except (OSError, ValueError):
+        return None
+
+
 def _ram() -> str:
+    container = _cgroup_memory()
+    if container:
+        used, limit = container
+        return f"{used:.0f} / {limit:.0f} MB used"
     try:
         info = {}
         with open("/proc/meminfo", encoding="utf-8") as stream:
@@ -40,3 +57,8 @@ def health(request: Request) -> HealthData:
     busy = dispatcher is not None and dispatcher.active_count() > 0
     return HealthData(status="ok", service="miragehunter-backend", onnx_runtime=ort,
                       queue="running" if busy else "idle", ram=_ram(), cpu=_cpu(), version=config.VERSION)
+
+
+@router.get("/", include_in_schema=False)
+def root() -> dict:
+    return {"service": "miragehunter-backend", "version": config.VERSION, "health": "/health", "docs": "/docs"}
