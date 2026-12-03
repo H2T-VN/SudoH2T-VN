@@ -63,3 +63,6 @@ artifacts/
 *.zip
 experiments/results/*/
 !experiments/results/README.md
+
+# Backend runtime data (SQLite, hunt runs, uploads)
+backend/data/

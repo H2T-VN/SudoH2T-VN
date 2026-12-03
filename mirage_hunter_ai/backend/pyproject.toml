@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "miragehunter-backend"
+version = "0.1.0"
+description = "FastAPI backend for MirageHunter: hunt jobs, registries, evidence export"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "fastapi==0.115.6",
+    "uvicorn[standard]==0.34.0",
+    "python-multipart>=0.0.18,<1",
+    "pydantic>=2.10,<3",
+    "numpy>=1.26,<3",
+    "Pillow>=10.4,<13",
+    "onnx>=1.17,<2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "httpx==0.28.1",
+    "pytest==8.3.4",
+    "hypothesis>=6.100,<7",
+    "ruff>=0.11,<1",
+]
+
+[tool.setuptools.packages.find]
+include = ["api*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F"]
