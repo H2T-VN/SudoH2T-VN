@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "test-after-write",
+      "description": "Run pytest for the affected package after the agent writes a file under backend/ or ai-service/.",
+      "trigger": "PostToolUse",
+      "matcher": "write",
+      "timeout": 180,
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/run-tests.sh"
+      }
+    }
+  ]
+}

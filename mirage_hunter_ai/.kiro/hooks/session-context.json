@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "session-context",
+      "description": "Inject current git branch, working-tree status, and open spec tasks into the agent context at session start.",
+      "trigger": "SessionStart",
+      "timeout": 15,
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/session-context.sh"
+      }
+    }
+  ]
+}

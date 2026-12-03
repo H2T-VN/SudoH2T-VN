@@ -1,0 +1,16 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "guard-shell",
+      "description": "Block destructive or policy-violating shell commands before they run: rm -rf, force push, hard reset, committing secrets or model artifacts.",
+      "trigger": "PreToolUse",
+      "matcher": "shell",
+      "timeout": 10,
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/guard-shell.sh"
+      }
+    }
+  ]
+}
