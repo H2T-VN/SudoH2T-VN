@@ -26,3 +26,17 @@ If the inputs need to be restored, use the verified MobileNet ONNX bundle and th
 If the service is live but the app shows unavailable assets, check the deploy log for model/dataset fetch errors or SHA256 mismatches before submitting the link.
 
 [Render deployment documentation](https://render.com/docs/deploys)
+
+## Free web frontend with the existing inference service
+
+When the existing Render service is managed in another workspace, deploy the frontend as a separate Node web service from the same repository and branch:
+
+| Setting | Value |
+|---|---|
+| Runtime | Node |
+| Root directory | `mirage_hunter_ai/frontend_new` |
+| Build command | `npm ci --no-audit --no-fund && npm run build` |
+| Start command | `node serve-demo.mjs` |
+| Health check | `/health` |
+
+This frontend uses the existing public inference service. It forwards only the demo catalog, bounded Hunts, results, evidence and report downloads. The reviewed model and dataset remain on the inference service. Use the same acceptance checks before putting the new frontend URL in Devpost.
