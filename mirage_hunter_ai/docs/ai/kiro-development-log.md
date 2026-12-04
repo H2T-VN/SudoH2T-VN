@@ -1,28 +1,17 @@
-# Nhật ký phát triển phần AI với Kiro
+# Kiro development journal for the AI component
 
-Ngày **16/11/2026**, nhóm dùng **Kiro IDE 1.4.178** để review thư viện kiểm thử
-model phân loại ảnh của MirageHunter và bổ sung các ca kiểm thử còn thiếu.
-Phiên Kiro được ghi nhận với mã `sess_9601b0e5-d68f-42df-b4b8-a9fc40f7d93a`.
-Code AI và notebook Kaggle ban đầu do Codex triển khai.
-[Bằng chứng phiên làm việc](kiro-usage.md)
+On **16 November 2026**, the team used **Kiro IDE 1.4.178** to review MirageHunter's image-classification testing library and add missing edge-case tests. The recorded session ID is `sess_9601b0e5-d68f-42df-b4b8-a9fc40f7d93a`. Codex wrote the initial AI library and Kaggle notebooks. [Session evidence](kiro-usage.md)
 
-| Bước | Việc đã làm | Bằng chứng |
+| Step | What happened | Evidence |
 |---|---|---|
-| 1. Giao việc | Nhóm yêu cầu Kiro đọc code AI hiện có, viết đặc tả theo phần đã triển khai, tìm rủi ro và bổ sung test biên. | [Prompt đã gửi cho Kiro](kiro-task-prompt.md) |
-| 2. Viết đặc tả | Kiro tạo yêu cầu, thiết kế, danh sách công việc và các quy tắc cho phần AI. | [Yêu cầu](../../.kiro/specs/miragehunter-ai/requirements.md) · [Thiết kế](../../.kiro/specs/miragehunter-ai/design.md) · [Công việc](../../.kiro/specs/miragehunter-ai/tasks.md) · [Quy tắc AI](../../.kiro/steering/ai-standards.md) |
-| 3. Review code | Kiro đọc các module Hunter, phép biến đổi ảnh, Oracle, ONNX và replay. Review nêu các điểm cần kiểm tra, gồm cách phân biệt lỗi nghi vấn với lỗi đã xác nhận và dung sai khi tái lập dự đoán. | [Review của Kiro](kiro-review.md) |
-| 4. Viết test biên | Kiro bổ sung **53 ca kiểm thử thuộc 25 nhóm**. Các ca bao gồm việc LinUCB/TPE xử lý lượt thử đang chờ, Oracle phân loại ảnh đã sai từ đầu và replay từ chối model có hash khác. | [File test](../../ai-service/tests/test_kiro_edge_cases.py) |
-| 5. Sửa và chạy test | Codex kiểm tra các phát hiện, sửa thông báo lỗi cho hai kiểm thử về lượt thử đang chờ, bổ sung kiểm tra báo cáo parity và làm rõ dung sai replay. Codex chạy bộ test tổng hợp sau đợt review, ghi nhận **102 ca đạt** và Ruff sạch ở thời điểm đó. | [Các thay đổi sau review](kiro-followup.md) · [Kết quả theo từng giai đoạn](kiro-usage.md) |
+| 1. Scope the work | The team asked Kiro to read the existing AI code, document the implemented workflow, identify risks, and cover missing edge cases. | [Prompt sent to Kiro](kiro-task-prompt.md) |
+| 2. Write the specification | Kiro produced requirements, a design, a task list, and AI steering rules. | [Requirements](../../.kiro/specs/miragehunter-ai/requirements.md) · [Design](../../.kiro/specs/miragehunter-ai/design.md) · [Tasks](../../.kiro/specs/miragehunter-ai/tasks.md) · [Steering](../../.kiro/steering/ai-standards.md) |
+| 3. Review the code | Kiro reviewed Hunter, image transformations, the oracle, ONNX inference, and replay. The review covered candidate versus confirmed failures and numerical tolerances during replay. | [Kiro code review](kiro-review.md) |
+| 4. Add edge-case tests | Kiro added **53 parameterized test cases across 25 topics**. These cover pending LinUCB/TPE trials, exclusion of images with incorrect clean predictions, and rejection of a model hash mismatch during replay. | [Kiro test suite](../../ai-service/tests/test_kiro_edge_cases.py) |
+| 5. Apply follow-up fixes and verify | Codex reviewed the findings, corrected messages for two pending-trial tests, added parity-report validation, and clarified replay tolerance. The combined suite recorded **102 passing tests** and a clean Ruff check at that stage. | [Follow-up changes](kiro-followup.md) · [Verification](kiro-usage.md) |
 
-Sau khi chuyển thư viện AI vào monorepo, Codex chạy lại **167 ca kiểm thử** và
-một lượt kiểm tra với ONNX MobileNetV3-Small thật. Báo cáo ghi nhận ba lượt
-replay thành công. Các file Kiro từ phiên 16/11 được đưa vào monorepo cùng
-phần AI. [Kết quả kiểm tra monorepo](monorepo-validation.json)
+After the AI library moved into the monorepo, Codex verified **167 passing tests** and ran a smoke test with the trained MobileNetV3-Small ONNX model. All three recorded trials replayed successfully. The monorepo contains the Kiro files from the 16 November session. [Monorepo validation](monorepo-validation.json)
 
-Các file đặc tả Kiro mô tả trạng thái tại thời điểm review. Kết quả train,
-export ONNX và benchmark thực tế được cập nhật riêng theo từng phiên bản
-notebook Kaggle. [Kết quả Kaggle](kaggle-run-status.json)
+The specifications describe what was available at the time of review. Training, export, and benchmark results are tracked by Kaggle notebook version. [Kaggle run history](kaggle-run-status.json)
 
-Yêu cầu Kiro review phần mở rộng nhận model ONNX riêng đã được chuẩn bị và
-đang chờ thực hiện. Kiro Hooks đang ở trạng thái `NOT_RUN`.
-[Yêu cầu review tiếp theo](kiro-platform-review-request.md) · [Phạm vi sử dụng Kiro](kiro-usage.md)
+The later request to review the custom ONNX extension was prepared and remained pending. AI Kiro hooks were recorded as `NOT_RUN`. [Proposed review](kiro-platform-review-request.md) · [Evidence scope](kiro-usage.md)

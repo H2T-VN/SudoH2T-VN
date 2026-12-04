@@ -1,61 +1,30 @@
-# Tiến độ phần AI theo hướng nền tảng kiểm thử
+# AI testing platform implementation record
 
-Đối chiếu với README người dùng cung cấp ngày 17/11/2026, lưu nguyên bản tại
-[references/product-readme-supplied.md](references/product-readme-supplied.md).
-Roadmap trong README là mục tiêu, không phải bằng chứng chức năng đã hoàn thành.
+This record compares the original [team proposal](references/product-readme-supplied.md), supplied on 17 November 2026, with work verified at the time. The proposal records the product goals.
 
-## Phần đã có trước khi mở rộng
+## Verified before the platform extension
 
-| Hạng mục | Đã thực hiện |
+| Area | Evidence |
 |---|---|
-| Demo Target Model | MobileNetV3-Small, Imagenette 10 lớp; train Kaggle 8 epochs. Test accuracy 96,80% trên 500 ảnh. |
-| Export | ONNX CPU; parity top-1 100% trên 32 ảnh dev; đã tải và kiểm tra hash. |
-| AI Hunter | Random, conditional TPE, contextual LinUCB và Hybrid LinUCB + TPE theo family; brightness/blur/noise/JPEG. |
-| Benchmark | 12 runs trên Kaggle, 2.400 search queries; 75 candidate records, chưa có confirmed failure sau review. |
-| Reproducibility | Lưu ảnh/metadata/fingerprint, replay, minimization và xuất pytest. |
-| Kiro | Specs, steering, review và bộ 53 edge cases đã có bằng chứng thực tế. |
+| Demo model | MobileNetV3-Small with 10 Imagenette classes, fine-tuned for eight epochs on Kaggle. Held-out accuracy was 96.80% on 500 images. |
+| Export | ONNX CPU inference matched native top-1 predictions on all 32 development images. The downloaded artifacts passed hash verification. |
+| Hunter | Random, conditional TPE, contextual LinUCB, and Hybrid LinUCB with per-family TPE. Supported transformations include brightness, blur, noise, and JPEG compression. |
+| Benchmark | Twelve Kaggle runs used 2,400 search queries and produced 75 candidate records. Zero failures were confirmed. |
+| Replay | The workflow saves images, metadata, and fingerprints, and supports minimization, replay, and pytest export. |
+| Kiro | Recorded evidence covers specifications, steering, code review, and 53 edge-case tests. |
 
-Phần này phù hợp chế độ **Try Demo Model** và lõi Hunter. Trước lần sửa hiện tại,
-adapter triển khai bị giới hạn theo contract MobileNet/Imagenette, chưa đủ cho
-**Test Your Own Model**.
+The original demo adapter used the MobileNet/Imagenette contract. The configurable adapter extends the library to reviewed classifiers with compatible ONNX exports.
 
-## Đã sửa trong lần này — Codex triển khai
+## Custom classifier extension
 
-1. Thêm adapter ONNX classification cấu hình metadata, input size/layout/color,
-   normalization, logits/probabilities và thứ tự lớp; giữ adapter demo cũ.
-2. Thêm dataset ảnh có `labels.csv`, kiểm tra đường dẫn/nhãn/giới hạn và ghi hash.
-3. Thêm baseline Accuracy, macro Precision/Recall/F1, confusion matrix, metrics
-   từng lớp và dự đoán từng ảnh, tách lỗi có sẵn khỏi lỗi do phép biến đổi.
-4. Nối thành workflow thư viện/CLI: load → baseline → hunt → report; mở rộng replay
-   và regression test cho contract mới. Xuất schema manifest cho backend owner.
-5. Cập nhật README, contract và phạm vi bàn giao; giữ tài liệu đầu vào nguyên bản.
+Codex added explicit preprocessing and class metadata, checks for labelled image bundles, baseline metrics and per-image results, and a CLI for the load, baseline, hunt, and export pipeline. Worker-owned callbacks provide phase progress and cooperative cancellation. Cancellation before the baseline finishes leaves the report incomplete. Cancellation during a hunt retains the available partial result.
 
-Kiểm tra: **166 tests passed; Ruff sạch**. ONNX MobileNet đã train thật chạy được
-qua adapter mới trên 3 ảnh và replay thành công. Không coi smoke test này là đo
-accuracy, training mới hay kiểm chứng nhiều kiến trúc. Chi tiết ở
-[platform-local-validation.json](platform-local-validation.json) và
-[custom-classification.md](custom-classification.md).
+At this stage, 166 tests passed and Ruff was clean. The trained MobileNet ran through the configurable adapter on three labelled images. A second worker-call smoke recorded 15 progress events and replayed three trials. These are compatibility checks. [Custom classifier contract](custom-classification.md) · [Measured smoke](platform-local-validation.json) · [Worker response](integration/local-smoke-response.json)
 
-Đã bổ sung progress theo pha preparing/baseline/hunt_baseline/hunting/finished và
-hủy hợp tác. Hủy clean baseline không xuất metrics chưa hoàn chỉnh; hủy hunt giữ
-kết quả một phần với status cancelled. Smoke ONNX thật: 15 progress events,
-3 replay thành công; mẫu response ở `integration/local-smoke-response.json`.
-Hướng dẫn FE/BE cụ thể: [fe-be-integration.md](fe-be-integration.md).
+## Responsibilities documented at handoff
 
-## Việc tiếp theo theo vai trò
-
-| Người phụ trách | Việc còn lại |
-|---|---|
-| AI — bạn | Kiểm chứng một kiến trúc classifier khác trên Kaggle; kiểm tra native/ONNX và metadata; chạy so sánh Hunter với source mới khi cần; review candidate về ngữ nghĩa. |
-| AI + Kiro | Review và bổ sung edge cases cho adapter/dataset/baseline mới; request đã chuẩn bị, chưa có lần thực thi Kiro mới. |
-| Backend owner | Registry/allowlist, upload và validation có kiểm soát, worker isolation và giới hạn tài nguyên, queue/job/cancel, API/storage/export. |
-| Frontend owner | Demo/Own Model, input model/dataset, Start AI Hunt, metrics, Failure Explorer, report download. |
-
-Chưa hỗ trợ upload public hoặc mọi loại ONNX. Cờ trusted-local phải do người vận
-hành quyết định sau review. HTTP/frontend vẫn **NOT_INTEGRATED**. Human semantic
-review còn pending; confirmed failures vẫn 0. Object Detection/YOLO và IoU/mAP chưa
-triển khai. Không tự train lại model người dùng.
-
-Kết quả Kaggle cũ thuộc source được ghi trong `kaggle-run-status.json`; notebook
-đã rebuild ở local với code mới nhưng **NOT_RUN_FOR_THIS_SOURCE_VERSION**. Không
-cần bỏ công việc đã làm: MobileNet tiếp tục là demo và bộ kiểm thử tương thích.
+- AI verifies export parity and metadata, evaluates additional classifiers, and reviews candidate semantics. The Kiro extension review was prepared and had no new execution record.
+- Backend owns registration, permissions, ZIP handling, job controls, resource limits, and artifact access.
+- Frontend owns model and dataset selection, progress, baseline metrics, candidate evidence, and report download.
+- The current integration uses a reviewed local workspace for custom ONNX and a curated public MobileNet demo. Browser callers do not control model trust. Object detection requires its own evaluator.
+- Historical Kaggle metrics belong to their recorded source hashes. Rebuilt notebooks remain `NOT_RUN_FOR_THIS_SOURCE_VERSION` until executed. [Kaggle run records](kaggle-run-status.json)
