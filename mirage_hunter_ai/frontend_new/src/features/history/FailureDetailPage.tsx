@@ -1,0 +1,38 @@
+import { useState } from "react";
+import { useNavigate, useParams } from "react-router-dom";
+import { Badge, type BadgeTone } from "../../components/Badge/Badge";
+import { Button } from "../../components/Button/Button";
+import { Card } from "../../components/Card/Card";
+import { PageFrame } from "../../components/PageFrame/PageFrame";
+import { PageHeader } from "../../components/PageHeader/PageHeader";
+import { getDataset, getFailure, getHunt, getModel, mockImage } from "../../shared/mockData";
+import type { ResultState } from "../../shared/types";
+import { IoAlertCircleOutline, IoArrowForward, IoCheckmarkCircleOutline, IoChevronBack, IoClose, IoRefreshOutline, IoScaleOutline, IoTimeOutline, IoLocateOutline } from "react-icons/io5";
+import styles from "./history.module.css";
+
+const stateLabels: Record<ResultState, string> = { baseline_incorrect: "Baseline incorrect", candidate: "Candidate", confirmed_failure: "Confirmed failure", not_failed: "Not failed", invalid: "Invalid" };
+const stateTones: Record<ResultState, BadgeTone> = { baseline_incorrect: "warning", candidate: "purple", confirmed_failure: "danger", not_failed: "success", invalid: "neutral" };
+
+export function FailureDetailPage() {
+  const { failureId = "failure-101" } = useParams();
+  const navigate = useNavigate();
+  const failure = getFailure(failureId);
+  const model = getModel(failure.modelId);
+  const dataset = getDataset(failure.datasetId);
+  const hunt = getHunt(failure.huntId);
+  const [state, setState] = useState<ResultState>(failure.state);
+  const [verified, setVerified] = useState(failure.state === "confirmed_failure");
+  const [minimized, setMinimized] = useState(false);
+  const [notice, setNotice] = useState("");
+  const confirmFailure = () => { if (!verified) { setNotice("Confirm the candidate still maintains ground truth first."); return; } setState("confirmed_failure"); setNotice("Case was verified by user manipulation in the demo."); };
+  return <PageFrame><div className={styles.stack}><div className={styles.back}><button onClick={() => navigate("/failures")}><IoChevronBack aria-hidden="true" />Back</button><span>/ {failure.id}</span></div>
+    <PageHeader eyebrow="FAILURE DETAIL" title={`${failure.groundTruth} → ${failure.afterPrediction}`} description={`${failure.id} · ${failure.transform} ${failure.transformValue}`} action={<div className={styles.headerActions}><Button variant="secondary" onClick={() => setNotice(`I've created a candidate demo with seed. ${failure.seed}.`)} startIcon={<IoRefreshOutline aria-hidden="true" />}>Run again</Button><Button onClick={() => setNotice("Saved the test in the demo workspace.")} startIcon={<IoCheckmarkCircleOutline aria-hidden="true" />}>Save test</Button></div>} />
+    <div className={styles.statusRow}><Badge tone={stateTones[state]} dot>{stateLabels[state]}</Badge><span><IoLocateOutline aria-hidden="true" />Hunt {hunt.id}</span><span><IoTimeOutline aria-hidden="true" />{failure.createdAt}</span><small>A decrease in confidence doesn't automatically mean the wrong model.</small></div>
+    {notice ? <div className={styles.successNotice}><IoCheckmarkCircleOutline aria-hidden="true" /><span>{notice}</span><button onClick={() => setNotice("")} aria-label="Close the notice"><IoClose aria-hidden="true" /></button></div> : null}
+    <div className={styles.comparisonGrid}><ComparisonCard title="Original image" eyebrow="ORIGINAL" src={mockImage(failure.imageVariant)} label="input" prediction={failure.beforePrediction} confidence={failure.beforeConfidence} truth={failure.groundTruth} correct={failure.beforePrediction === failure.groundTruth} /><ComparisonCard title="Transformed image" eyebrow={`TRANSFORMED${minimized ? " · MINIMIZED" : ""}`} src={mockImage(failure.imageVariant, true)} label={minimized ? "lower-severity candidate" : failure.transform} prediction={failure.afterPrediction} confidence={failure.afterConfidence} truth={failure.groundTruth} correct={failure.afterPrediction === failure.groundTruth} /></div>
+    <div className={styles.detailLayout}><div className={styles.detailMain}><Card><div className={styles.cardHeading}><div><p className={styles.eyebrow}>VERIFICATION</p><h2>The ground-truth label is preserved</h2><p>Candidate is only a failure after evidence.</p></div><Badge tone={verified ? "success" : "warning"} dot>{verified ? "Verified" : "Review needed"}</Badge></div><label className={styles.verify}><input type="checkbox" checked={verified} onChange={(event) => setVerified(event.target.checked)} /><span><IoCheckmarkCircleOutline aria-hidden="true" /></span>I'm confirming the transformation of the image holding the label <strong>{failure.groundTruth}</strong> And the baseline is valid.</label><div className={styles.evidenceActions}><Button onClick={confirmFailure} disabled={state === "confirmed_failure"} startIcon={<IoCheckmarkCircleOutline aria-hidden="true" />}>{state === "confirmed_failure" ? "Verified" : "Verify that"}</Button><Button variant="secondary" onClick={() => { setMinimized(true); setNotice("I've found a lighter candidate in the budget demo."); }} startIcon={<IoScaleOutline aria-hidden="true" />}>Minimize</Button></div></Card>{minimized ? <Card><p className={styles.eyebrow}>MINIMIZATION</p><h2>Lower-severity candidate</h2><div className={styles.minimize}><div><span>Before</span><strong>{failure.transformValue}</strong></div><IoArrowForward aria-hidden="true" /><div><span>Found</span><strong>{failure.transform === "brightness" ? "-24%" : failure.transform === "blur" ? "σ 1.2 px" : "Q 18"}</strong></div></div><p className={styles.muted}>The lighter level is found in the budget demo.</p></Card> : null}</div><Card><p className={styles.eyebrow}>METADATA</p><div className={styles.metadata}><div><span>Strategy</span><strong>{hunt.strategy}</strong></div><div><span>Seed</span><code>{failure.seed}</code></div><div><span>Transform</span><strong>{failure.transform}</strong></div><div><span>Parameter</span><code>{failure.transformValue}</code></div><div><span>Model version</span><strong>{model.version}</strong></div><div><span>Dataset</span><strong>{dataset.name}</strong></div><div><span>First failure</span><strong>Inference #{hunt.firstFailureAt ?? "—"}</strong></div></div><div className={styles.metadataNote}><IoAlertCircleOutline aria-hidden="true" />The demo value</div></Card></div>
+    <div className={styles.detailFooter}><Button variant="ghost" onClick={() => navigate("/failures")} startIcon={<IoChevronBack aria-hidden="true" />}>Back to list</Button><div><Button variant="secondary" onClick={() => setNotice("Saved the draft test in Reports.")}>Save test</Button><Button onClick={() => navigate("/hunts/new")} endIcon={<IoArrowForward aria-hidden="true" />}>Create hunt</Button></div></div>
+  </div></PageFrame>;
+}
+
+function ComparisonCard({ title, eyebrow, src, label, prediction, confidence, truth, correct }: { title: string; eyebrow: string; src: string; label: string; prediction: string; confidence: number; truth: string; correct: boolean }) { return <Card className={styles.imageCard}><div className={styles.cardHeading}><div><p className={styles.eyebrow}>{eyebrow}</p><h2>{title}</h2></div><Badge tone={correct ? "success" : "danger"}>{correct ? "Correct" : "Wrong prediction"}</Badge></div><div className={styles.detailImage}><img src={src} alt={title} /><span>{label}</span></div><div className={styles.prediction}><div><span>Correct label</span><strong>{truth}</strong></div><div><span>Prediction</span><strong className={!correct ? styles.dangerText : ""}>{prediction}</strong></div><div><span>Confidence</span><strong>{(confidence * 100).toFixed(0)}%</strong></div></div></Card>; }

@@ -21,7 +21,7 @@ apiClient.interceptors.response.use(
   (response) => response,
   (error: AxiosError<{ message?: string }>) => {
     const message = error.response?.data?.message
-      ?? (error.code === 'ECONNABORTED' ? 'Yêu cầu hết thời gian chờ.' : 'Không thể kết nối tới backend.')
+      ?? (error.code === 'ECONNABORTED' ? "The request timed out." : "Can't connect to the backend.")
     return Promise.reject(new ApiClientError(message, error.response?.status))
   },
 )

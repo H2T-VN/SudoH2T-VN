@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Literal
 
 import numpy as np
-from PIL import Image
+from PIL import Image, ImageOps
 from pydantic import BaseModel, ConfigDict, Field, model_validator
 
 from app.models.contracts import check_probabilities
@@ -21,8 +21,8 @@ class ClassificationPreprocessing(BaseModel):
     version: Literal["image-classification-v1"] = "image-classification-v1"
     input_size: tuple[int, int]  # height, width
     layout: Literal["NCHW", "NHWC"] = "NCHW"
-    color_order: Literal["RGB", "BGR"] = "RGB"
-    resize_mode: Literal["stretch", "shorter_center_crop"] = "stretch"
+    color_order: Literal["RGB", "BGR", "grayscale_rgb"] = "RGB"
+    resize_mode: Literal["stretch", "shorter_center_crop", "pad"] = "stretch"
     resize_shorter: int | None = Field(default=None, ge=2, le=2048)
     interpolation: Literal["nearest", "bilinear", "bicubic"] = "bilinear"
     scale: float = Field(default=255.0, gt=0, le=65535)
@@ -41,7 +41,7 @@ class ClassificationPreprocessing(BaseModel):
             if self.resize_shorter < self.input_size[0]:
                 raise ValueError("resize_shorter must cover input_size")
         elif self.resize_shorter is not None:
-            raise ValueError("stretch must not declare resize_shorter")
+            raise ValueError("Only shorter_center_crop can declare resize_shorter")
         return self
 
 
@@ -67,10 +67,14 @@ def preprocess_configurable(image, config: ClassificationPreprocessing):
     check_image(image)
     height, width = config.input_size
     im = Image.fromarray(image)
+    if config.color_order == "grayscale_rgb":
+        im = im.convert("L")
     interpolation = {"nearest": Image.Resampling.NEAREST, "bilinear": Image.Resampling.BILINEAR,
                      "bicubic": Image.Resampling.BICUBIC}[config.interpolation]
     if config.resize_mode == "stretch":
         im = im.resize((width, height), interpolation)
+    elif config.resize_mode == "pad":
+        im = ImageOps.pad(im, (width, height), method=interpolation, color=0)
     else:
         shorter = config.resize_shorter
         size = ((shorter, int(shorter * im.height / im.width)) if im.width <= im.height else
@@ -80,6 +84,8 @@ def preprocess_configurable(image, config: ClassificationPreprocessing):
         im = im.resize(size, interpolation)
         left, top = round((im.width - width) / 2), round((im.height - height) / 2)
         im = im.crop((left, top, left + width, top + height))
+    if config.color_order == "grayscale_rgb":
+        im = im.convert("RGB")
     x = np.asarray(im, dtype=np.float32)
     if config.color_order == "BGR":
         x = x[:, :, ::-1]

@@ -2,50 +2,50 @@
 
 ## Stack
 
-- `frontend/`: React 18 + TypeScript + Vite, React Router and Axios.
-- `backend-service/`: Java 21 + Spring Boot 3.4.5 + Maven, Web, Validation, JPA, Actuator and Flyway.
-- `ai-service/`: Python 3.11 target, FastAPI, Uvicorn and Pydantic Settings.
-- `mysql`: MySQL 8.4 in Docker Compose.
+- `frontend_new/`: React 19 + TypeScript + Vite 8, React Router 7, native fetch.
+- `backend/`: Python 3.12, FastAPI, Uvicorn, package name `api`; imports ai-service
+  in-process (no HTTP call to it); SQLite job store.
+- `ai-service/`: AI library, package name `app`; ONNX Runtime CPU, NumPy, Optuna,
+  Pillow. Installed as an editable dependency of the backend.
+- `backend-service/` and MySQL: **deprecated**; do not extend.
 
-## Repository layout
-
-This is a monorepo. Frontend UI code belongs in `frontend/src/`, backend code in
-`backend-service/src/`, and AI code in `ai-service/app/`. Runtime data, uploaded
-images and model weights must not be committed.
+Full stack and structure details are in `.kiro/steering/`.
 
 ## Build and check commands
 
-```powershell
+```bash
 # Docker stack
-Copy-Item .env.example .env
+cp .env.example .env
 docker compose up --build
 
-# Frontend
-Set-Location frontend
-npm.cmd install
-npm.cmd run typecheck
-npm.cmd run lint
-npm.cmd run build
+# Frontend (Node 20+)
+cd frontend_new
+npm install
+npm run lint
+npm run build
 
-# Backend (requires Java 21)
-Set-Location backend-service
-.\mvnw.cmd test
-.\mvnw.cmd package
-
-# AI (requires Python 3.11)
-Set-Location ai-service
-py -3.11 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -e ".[dev]"
+# Backend (Python 3.12)
+cd backend
+python -m venv .venv
+source .venv/bin/activate
+pip install -e "../ai-service[dev]" -e ".[dev]"
 python -m pytest
-```
 
-Linux/macOS equivalents use `./mvnw` and `python3.11 -m venv .venv`.
+# AI service (Python 3.11+)
+cd ai-service
+python -m venv .venv
+source .venv/bin/activate
+pip install -e ".[dev]"
+python -m pytest
+uvicorn app.main:app --reload --port 8000
+```
 
 ## Rules
 
-- Do not invent AI inference, accuracy, benchmark, or model results.
-- Do not call the AI service or MySQL directly from the browser; use the backend API.
-- Keep `.kiro/` and dependency lockfiles tracked.
+- Do not invent AI inference, accuracy, benchmark, or model results; use
+  `NOT_MEASURED` for any value not yet obtained from a real run.
+- Never call ai-service or any database directly from the browser; go through
+  the backend API.
+- Keep `.kiro/` and dependency lockfiles tracked in git.
 - Do not add a license until the project owners choose one.
 - Treat existing user changes as protected; inspect before editing overlapping files.

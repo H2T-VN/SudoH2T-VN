@@ -5,7 +5,7 @@ import numpy as np
 import onnx
 import pytest
 from onnx import TensorProto, helper
-from PIL import Image
+from PIL import Image, ImageOps
 from pydantic import ValidationError
 
 from app.pipelines.classification import run_classification
@@ -17,6 +17,21 @@ from app.models.configurable_classifier import (
     load_classifier, preprocess_configurable,
 )
 from app.models.onnx_classifier import sha256_file
+
+
+@pytest.mark.parametrize("shape", [(31, 12, 3), (12, 31, 3)])
+def test_grayscale_padding_matches_pneumoscore_reference(shape):
+    image = np.random.default_rng(7).integers(0, 256, size=shape, dtype=np.uint8)
+    config = ClassificationPreprocessing(
+        input_size=(224, 224), layout="NHWC",
+        color_order="grayscale_rgb", resize_mode="pad", scale=1,
+    )
+    reference = ImageOps.pad(Image.fromarray(image).convert("L"), (224, 224),
+                             Image.Resampling.BILINEAR, color=0).convert("RGB")
+    actual = preprocess_configurable(image, config)
+    np.testing.assert_array_equal(actual, np.asarray(reference, dtype=np.float32)[None])
+    assert actual.dtype == np.float32
+    assert np.count_nonzero(actual[0, 0, 0]) == 0
 
 
 def make_bundle(root, layout="NCHW", output_kind="logits", invalid_probabilities=False):

@@ -1,0 +1,36 @@
+name: Kiroween integration checks
+
+on:
+  push:
+    branches: [main, kiroween-submission]
+  pull_request:
+    paths:
+      - 'mirage_hunter_ai/**'
+      - '.github/workflows/kiroween.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  build-frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: mirage_hunter_ai/frontend_new
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: mirage_hunter_ai/frontend_new/package-lock.json
+      - run: npm ci --no-audit --no-fund
+      - run: npm run lint
+      - run: npm run build
+        env:
+          VITE_USE_MOCK: 'false'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: miragehunter-frontend
+          path: mirage_hunter_ai/frontend_new/dist/
+          if-no-files-found: error

@@ -46,7 +46,10 @@ classes. Labels use these names. Do not reorder classes alphabetically after exp
   NHWC; batch 1 or symbolic. Exactly one float32 `[N,C]` output with static C.
 - Dimensions H/W 2–1,024. `stretch` resizes directly. `shorter_center_crop` requires
   square input and explicit `resize_shorter` covering the crop (maximum 2,048).
-  Interpolation: nearest/bilinear/bicubic; RGB/BGR supported.
+  Interpolation: nearest/bilinear/bicubic. Color modes are RGB, BGR and
+  `grayscale_rgb`, which converts to grayscale before resizing and replicates the
+  channel afterward. `pad` preserves aspect ratio and centers the resized image
+  on a black canvas. Match these settings to the model export.
 - Normalization is `(pixel / scale - mean) / std`, before layout conversion. Dataset
   loader applies EXIF orientation and converts decoded images to RGB.
 - `output_kind=logits` applies stable softmax. `probabilities` validates the model's

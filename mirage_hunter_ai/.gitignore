@@ -49,6 +49,9 @@ experiments/runs/
 .DS_Store
 Thumbs.db
 
+# Hook debug log (always excluded — may contain raw tool inputs)
+.kiro/hook-debug.log
+
 # Keep project specifications and dependency lockfiles tracked.
 
 # AI runtime and local development; never commit models/datasets or generated bundles
@@ -60,3 +63,6 @@ artifacts/
 *.zip
 experiments/results/*/
 !experiments/results/README.md
+
+# Backend runtime data (SQLite, hunt runs, uploads)
+backend/data/

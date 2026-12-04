@@ -1,0 +1,22 @@
+# Render Blueprint for the backend. Set rootDir to "mirage_hunter_ai" until the repo is flattened.
+services:
+  - type: web
+    name: miragehunter-backend
+    runtime: docker
+    rootDir: mirage_hunter_ai
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    healthCheckPath: /health
+    envVars:
+      - key: FRONTEND_ORIGIN
+        sync: false
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: DEMO_BUNDLE_URL
+        sync: false
+      - key: DEMO_BUNDLE_SHA256
+        sync: false
+      - key: DEMO_DATASET_URL
+        sync: false
+      - key: DEMO_DATASET_SHA256
+        sync: false

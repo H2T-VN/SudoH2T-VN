@@ -1,6 +1,11 @@
+---
+inclusion: fileMatch
+fileMatchPattern: ["ai-service/**", "experiments/**"]
+---
+
 # AI/ML Standards for MirageHunter
 
-These standards apply to every file under `backend/app/`, `backend/tests/`,
+These standards apply to every file under `ai-service/app/`, `ai-service/tests/`,
 `experiments/scripts/`, and `experiments/kaggle/`. Read them before writing or
 reviewing AI/ML code.
 
@@ -100,4 +105,4 @@ Before merging any AI/ML change, verify:
 - [ ] Parity test samples ≥20, tolerance predeclared before export.
 - [ ] New transforms preserve shape, dtype, and do not mutate input.
 - [ ] `python -m pytest -q` passes on locally executable tests.
-- [ ] `ruff check backend experiments tools` passes without new errors.
+- [ ] `ruff check ai-service experiments tools` passes without new errors.

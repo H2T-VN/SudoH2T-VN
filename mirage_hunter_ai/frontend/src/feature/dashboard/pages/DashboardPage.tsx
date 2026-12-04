@@ -5,7 +5,7 @@ import { mapHealthToConnection, unavailableConnection } from '../../../mapper/he
 import { healthService } from '../../../service/healthService'
 import type { ConnectionState } from '../../../types/api'
 
-const initialConnection: ConnectionState = { status: 'UNKNOWN', label: 'Đang kiểm tra' }
+const initialConnection: ConnectionState = { status: 'UNKNOWN', label: "Checking" }
 
 function ConnectionCard({ title, connection }: { title: string; connection: ConnectionState }) {
   return (
@@ -14,7 +14,7 @@ function ConnectionCard({ title, connection }: { title: string; connection: Conn
       <div>
         <p className="card__label">{title}</p>
         <strong>{connection.label}</strong>
-        <p className="muted">{connection.detail ?? 'Chưa có phản hồi'}</p>
+        <p className="muted">{connection.detail ?? "No response yet."}</p>
       </div>
     </Card>
   )
@@ -39,10 +39,9 @@ export function DashboardPage() {
       <section className="hero-panel">
         <div className="hero-panel__content">
           <p className="eyebrow">MODEL ROBUSTNESS WORKBENCH</p>
-          <h2>Tìm điểm yếu có thể tái lập trong model phân loại ảnh.</h2>
+          <h2>Find the weakness that can be reconstructed in the image classification model.</h2>
           <p className="hero-panel__copy">
-            MirageHunter là nền tảng kiểm tra độ bền theo từng ảnh. Scaffold hiện tại tập trung vào
-            kết nối service và hợp đồng API; kết quả AI chưa được tạo ở giai đoạn này.
+            MirageHunter is a photo-per-photo durability testing platform. Scaffold currently focuses on service connectivity and API contracts; AI results have not been created at this stage.
           </p>
         </div>
         <div className="hero-panel__orb" aria-hidden="true"><span>MH</span></div>
@@ -51,9 +50,9 @@ export function DashboardPage() {
       <div className="section-heading">
         <div>
           <p className="eyebrow">SYSTEM STATUS</p>
-          <h2>Kết nối dịch vụ</h2>
+          <h2>Connecting services</h2>
         </div>
-        <span className="muted">Kiểm tra tự động khi mở trang</span>
+        <span className="muted">Automatically check when you open the page</span>
       </div>
       <div className="connection-grid">
         <ConnectionCard title="Backend API" connection={backend} />
@@ -63,10 +62,9 @@ export function DashboardPage() {
       <Card className="notice-card">
         <div className="notice-card__icon">i</div>
         <div>
-          <h3>Phạm vi scaffold</h3>
+          <h3>Range of scaffold</h3>
           <p className="muted">
-            Chưa triển khai model inference, thuật toán tìm kiếm, minimization hay số liệu độ chính xác.
-            Không có kết quả giả được hiển thị.
+            No inference models, search algorithms, minimization or precision metrics have been implemented. No false results are shown.
           </p>
         </div>
       </Card>

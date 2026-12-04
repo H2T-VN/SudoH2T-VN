@@ -1,0 +1,15 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "kiro-journal",
+      "description": "Append an ISO-timestamped journal entry (branch + diff stat) to docs/kiro-journal.md after each agent turn.",
+      "trigger": "Stop",
+      "timeout": 15,
+      "action": {
+        "type": "command",
+        "command": "bash scripts/hooks/kiro-journal.sh"
+      }
+    }
+  ]
+}
