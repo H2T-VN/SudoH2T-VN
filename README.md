@@ -4,6 +4,7 @@ MirageHunter tests a trained image classifier under controlled changes to its in
 
 **Kiroween 2026 · Frankenstein · Team H2T**
 
+- [Open the live demo](https://miragehunter-kiroween.onrender.com/)
 - [Devpost submission draft](docs/submission/DEVPOST.md)
 - [Render deployment and acceptance checks](docs/submission/RENDER.md)
 - [Demo video recording plan](docs/submission/DEMO_VIDEO.md)

@@ -29,6 +29,8 @@ If the service is live but the app shows unavailable assets, check the deploy lo
 
 ## Free web frontend with the existing inference service
 
+The live competition demo uses this setup. [Open the public demo](https://miragehunter-kiroween.onrender.com/).
+
 When the existing Render service is managed in another workspace, deploy the frontend as a separate Node web service from the same repository and branch:
 
 | Setting | Value |

@@ -8,7 +8,7 @@
 - **Tagline** — Find reproducible image-classification failures before deployment.
 - **Built with** — React, TypeScript, Vite, FastAPI, SQLite, Python, ONNX Runtime, Optuna, NumPy, Pillow, Kaggle and Kiro IDE.
 - **Source** — [Public GitHub integration branch](https://github.com/H2T-VN/SudoH2T-VN/tree/kiroween-submission) with the [MIT License](../../LICENSE).
-- **Try it out** — Use the public URL after the [Render acceptance checks](RENDER.md) pass.
+- **Try it out** — [Live MirageHunter demo](https://miragehunter-kiroween.onrender.com/). MobileNet, the 92-image baseline, the full 30-query Hybrid run and its evidence were verified on the public deployment.
 - **Video** — Add the public YouTube URL of the real walkthrough. See [recording plan](DEMO_VIDEO.md).
 
 ## Inspiration
