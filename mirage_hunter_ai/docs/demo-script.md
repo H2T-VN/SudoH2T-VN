@@ -1,10 +1,10 @@
-# Demo script
+# Legacy scaffold walkthrough
 
 1. Start the Compose stack and open `http://localhost:3000`.
-2. Show the dashboard backend and AI connection indicators.
-3. Open **Tạo thử nghiệm** and point out the image/label form and disabled run button. Explain that execution is intentionally not enabled in this scaffold.
-4. Open **Model**, **Kết quả** and **Minimization** to show the explicit `Chưa triển khai` states.
+2. Show the dashboard backend and AI connectivity indicators.
+3. Open **Create experiment** and inspect the image and label form. The run button is disabled in the scaffold.
+4. Open **Models**, **Results**, and **Minimization** to show their **Not implemented** states.
 5. In a terminal, call `/api/health` and `/api/health/ai`.
-6. Optionally stop the AI container and call `/api/health/ai` again to show the structured HTTP 503 response, then restart it.
+6. To demonstrate service recovery, stop the AI container, observe the structured HTTP 503 from `/api/health/ai`, then restart the container.
 
-Do not present placeholder pages as model output, accuracy, benchmark data or a successful AI hunt.
+The integrated competition footage and real inference results are documented on the [default branch](https://github.com/H2T-VN/SudoH2T-VN).

@@ -67,7 +67,7 @@ export function usePolling<T>({ enabled, intervalMs, fetcher, isDone }: UsePolli
           return;
         }
       } else {
-        setError(result.error ?? { code: "UNKNOWN_ERROR", message: "Không lấy được trạng thái run.", hint: "Thử lại hoặc kiểm tra backend." });
+        setError(result.error ?? { code: "UNKNOWN_ERROR", message: "Could not load run status.", hint: "Try again or check the backend." });
         currentDelay = Math.min(currentDelay * 2, MAX_BACKOFF_MS);
       }
 

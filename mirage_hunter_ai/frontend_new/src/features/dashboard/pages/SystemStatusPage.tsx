@@ -21,10 +21,10 @@ const playgroundEndpoints = [
 const healthFields = [
   { key: "status", label: "Backend", icon: IoCheckmarkCircleOutline },
   { key: "onnx_runtime", label: "ONNX Runtime", icon: IoCodeSlashOutline },
-  { key: "queue", label: "Hàng đợi job", icon: IoTimeOutline },
+  { key: "queue", label: "Job queue", icon: IoTimeOutline },
   { key: "ram", label: "RAM", icon: IoCloudOutline },
   { key: "cpu", label: "CPU", icon: IoSettingsOutline },
-  { key: "version", label: "Phiên bản", icon: IoCodeSlashOutline },
+  { key: "version", label: "The version", icon: IoCodeSlashOutline },
 ] as const;
 
 export function SystemStatusPage() {
@@ -50,7 +50,7 @@ export function SystemStatusPage() {
     try {
       parsedBody = method === "GET" ? undefined : JSON.parse(body);
     } catch {
-      setPlaygroundError("JSON body không hợp lệ. Sửa cú pháp trước khi gửi.");
+      setPlaygroundError("Invalid JSON body. Fix the syntax before submitting.");
       return;
     }
 
@@ -58,7 +58,7 @@ export function SystemStatusPage() {
   };
 
   const responseText = useMemo(() => {
-    if (!playgroundResult) return "Chưa có response. Chọn endpoint và bấm Gửi request.";
+    if (!playgroundResult) return "Select the endpoint and click Send request.";
     return JSON.stringify(playgroundResult.ok ? playgroundResult.data : playgroundResult.error, null, 2);
   }, [playgroundResult]);
 
@@ -72,23 +72,23 @@ export function SystemStatusPage() {
 
   return (
     <div className={styles.stack}>
-      <PageHeader eyebrow="HỆ THỐNG" title="Trạng thái hệ thống" description="Kiểm tra kết nối FastAPI và gửi request thử nghiệm có kiểm soát." isMock={isMock} />
+      <PageHeader eyebrow="SYSTEM" title="System status" description="Check the FastAPI connection and submit a controlled test request." isMock={isMock} />
 
-      {health.loading ? <LoadingSkeleton label={coldStart ? "Đang đánh thức server…" : "Đang tải trạng thái backend…"} /> : null}
-      {coldStart && health.loading ? <div className={styles.notice} role="status"><IoTimeOutline aria-hidden="true" />Đang đánh thức server… Cold start chưa vượt quá thời gian chờ 8 giây.</div> : null}
+      {health.loading ? <LoadingSkeleton label={coldStart ? "Waking up the server..." : "Loading the backend state..."} /> : null}
+      {coldStart && health.loading ? <div className={styles.notice} role="status"><IoTimeOutline aria-hidden="true" />I'm waking up the server... cold start has not exceeded 8 seconds of waiting time.</div> : null}
       {health.error ? <ErrorState error={health.error} onRetry={health.retry} /> : null}
-      {!health.loading && !health.error && !health.data ? <div className={styles.sectionCard}>Chưa có dữ liệu health.</div> : null}
+      {!health.loading && !health.error && !health.data ? <div className={styles.sectionCard}>There's no health data yet.</div> : null}
 
       {health.data ? (
-        <section className={styles.healthGrid} aria-label="Chi tiết trạng thái hệ thống">
+        <section className={styles.healthGrid} aria-label="Detailed status of the system">
           {healthFields.map(({ key, label, icon: Icon }) => (
             <article className={styles.sectionCard} key={key}>
               <div className={styles.sectionHeader}>
                 <span className={styles.fieldLabel}>{label}</span>
                 <Icon size={18} aria-hidden="true" />
               </div>
-              <strong className={styles.statusValue}>{health.data?.[key] || "Chưa có"}</strong>
-              <span className={styles.statusSubvalue}>{health.data?.service || "Chưa có"}</span>
+              <strong className={styles.statusValue}>{health.data?.[key] || "Unavailable"}</strong>
+              <span className={styles.statusSubvalue}>{health.data?.service || "Unavailable"}</span>
             </article>
           ))}
         </section>
@@ -96,15 +96,15 @@ export function SystemStatusPage() {
 
       <section className={styles.sectionCard}>
         <div className={styles.sectionHeader}>
-          <div><h2>Smoke Test</h2><p>Chạy inference 1 ảnh mẫu để xem logits, xác suất và thời gian xử lý.</p></div>
-          <Button variant="secondary" disabled title="Contract hiện chưa có endpoint smoke test."><IoCodeSlashOutline aria-hidden="true" />Chạy Smoke Test</Button>
+          <div><h2>Smoke Test</h2><p>Run inference 1 sample image to see logits, probabilities and processing time.</p></div>
+          <Button variant="secondary" disabled title="Contract doesn't have an endpoint smoke test yet."><IoCodeSlashOutline aria-hidden="true" />Run the Smoke Test.</Button>
         </div>
-        <div className={styles.lockedNote}>Nút đang khóa vì FastAPI hiện chưa khai báo endpoint smoke test. Cần bổ sung contract trước khi chạy inference thật.</div>
+        <div className={styles.lockedNote}>The button is locked because FastAPI has not yet announced the endpoint smoke test.</div>
       </section>
 
       <section className={styles.sectionCard}>
         <div className={styles.sectionHeader}>
-          <div><h2>API playground</h2><p>Gửi request tới các endpoint trong contract và xem raw response.</p></div>
+          <div><h2>API playground</h2><p>Send the request to the endpoints in the contract and see the raw response.</p></div>
           <IoCodeSlashOutline size={20} aria-hidden="true" />
         </div>
         <div className={styles.playgroundGrid}>
@@ -113,23 +113,23 @@ export function SystemStatusPage() {
             <div className={styles.field}><label htmlFor="playground-method">Method</label><select id="playground-method" value={method} onChange={(event) => setMethod(event.target.value)}><option>GET</option><option>POST</option></select></div>
             <div className={styles.field}><label htmlFor="playground-body">JSON body</label><textarea id="playground-body" value={body} onChange={(event) => setBody(event.target.value)} disabled={method === "GET"} /></div>
             {playgroundError ? <div className={styles.inlineError} role="alert">{playgroundError}</div> : null}
-            <div className={styles.playgroundActions}><Button onClick={runPlayground} startIcon={<IoCodeSlashOutline aria-hidden="true" />}>Gửi request</Button></div>
+            <div className={styles.playgroundActions}><Button onClick={runPlayground} startIcon={<IoCodeSlashOutline aria-hidden="true" />}>Send request</Button></div>
           </div>
           <div className={styles.playgroundResponse} aria-live="polite">
-            {playgroundResult ? <div className={styles.responseMeta}><span>Mã trạng thái: {playgroundResult.meta?.status ?? "Chưa có"}</span><span>Thời gian: {playgroundResult.meta?.durationMs ?? "Chưa có"} ms</span><span>Nguồn: {playgroundResult.source === "mock" ? "Dữ liệu mẫu" : "Backend"}</span></div> : null}
+            {playgroundResult ? <div className={styles.responseMeta}><span>The status code: {playgroundResult.meta?.status ?? "Unavailable"}</span><span>The time: {playgroundResult.meta?.durationMs ?? "Unavailable"} ms</span><span>The source: {playgroundResult.source === "mock" ? "Sample data" : "Backend"}</span></div> : null}
             <pre className={styles.codeBlock}>{responseText}</pre>
-            <div className={styles.inlineActions}><Button variant="secondary" size="sm" onClick={copyResponse} startIcon={<IoCopyOutline aria-hidden="true" />}>{copied ? "Đã sao chép" : "Sao chép"}</Button></div>
+            <div className={styles.inlineActions}><Button variant="secondary" size="sm" onClick={copyResponse} startIcon={<IoCopyOutline aria-hidden="true" />}>{copied ? "Copied" : "Copy the code"}</Button></div>
           </div>
         </div>
       </section>
 
       <section className={styles.sectionCard}>
-        <div className={styles.sectionHeader}><div><h2>Feature flag</h2><p>Thiết lập này chỉ lưu phía client cho tới khi backend có contract tương ứng.</p></div></div>
+        <div className={styles.sectionHeader}><div><h2>Feature flag</h2><p>This setting is only stored on the client side until the backend has the corresponding contract.</p></div></div>
         <div className={styles.flagRow}>
-          <div><strong>Cho phép tải model công khai</strong><span>Mặc định tắt để tránh nhận bundle không rõ nguồn.</span></div>
-          <button className={`${styles.switch} ${publicModelUploadAllowed ? styles.switchOn : ""}`} type="button" role="switch" aria-checked={publicModelUploadAllowed} aria-label="Cho phép tải model công khai" onClick={() => setPublicModelUploadAllowed(!publicModelUploadAllowed)} />
+          <div><strong>Allow public model uploads</strong><span>Default shutdown to avoid receiving unknown source bundles.</span></div>
+          <button className={`${styles.switch} ${publicModelUploadAllowed ? styles.switchOn : ""}`} type="button" role="switch" aria-checked={publicModelUploadAllowed} aria-label="Allow public model uploads" onClick={() => setPublicModelUploadAllowed(!publicModelUploadAllowed)} />
         </div>
-        <div className={styles.notice}><IoCloudOutline aria-hidden="true" />Flag hiện chỉ được lưu trong trình duyệt; backend chưa cung cấp endpoint hoặc policy xác nhận flag này.</div>
+        <div className={styles.notice}><IoCloudOutline aria-hidden="true" />The flag is currently only saved in the browser; the backend does not provide an endpoint or policy to confirm this flag.</div>
       </section>
     </div>
   );

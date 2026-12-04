@@ -23,7 +23,7 @@ export const mockModels: ModelRecord[] = [
     classes: ['bird', 'cat', 'dog', 'flower', 'vehicle'],
     outputSchema: 'float32[1, 5] · softmax probabilities',
     latency: '12 ms',
-    description: 'Model demo dùng để minh họa toàn bộ workflow kiểm thử.',
+    description: "A demo model is used to illustrate the entire test workflow.",
   },
   {
     id: 'model-resnet',
@@ -37,7 +37,7 @@ export const mockModels: ModelRecord[] = [
     classes: ['bird', 'cat', 'dog', 'flower', 'vehicle'],
     outputSchema: 'float32[1, 5] · softmax probabilities',
     latency: '29 ms',
-    description: 'Model tương thích cùng label mapping với bộ demo.',
+    description: "The model is compatible with the same label mapping as the demo.",
   },
   {
     id: 'model-efficientnet',
@@ -51,7 +51,7 @@ export const mockModels: ModelRecord[] = [
     classes: ['bird', 'cat', 'dog', 'flower', 'vehicle'],
     outputSchema: 'float32[1, 5] · logits',
     latency: '18 ms',
-    description: 'Metadata đã lưu; cần rà soát output schema trước khi chạy.',
+    description: "Metadata saved; the output schema needs to be checked before running.",
   },
 ]
 
@@ -124,7 +124,7 @@ export const mockHunts: HuntRecord[] = [
     createdAt: '17/06/2024 · 17:18',
     confirmedFailures: 0,
     firstFailureAt: null,
-    errorMessage: 'Mock job dừng để minh họa trạng thái lỗi.',
+    errorMessage: "The mock job stops to illustrate the error state.",
   },
 ]
 

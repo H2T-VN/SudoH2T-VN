@@ -59,19 +59,19 @@ export default function DashboardLayout({ pages }: DashboardLayoutProps) {
         <div className={styles.contentScroll}>
           <header className={styles.topbar}>
             <div className={styles.topbarTitle}>
-              <button className={styles.mobileMenuButton} type="button" onClick={() => setMobileOpen(true)} aria-label="Mở menu Dashboard">
+              <button className={styles.mobileMenuButton} type="button" onClick={() => setMobileOpen(true)} aria-label="Open the Dashboard menu">
                 <IoMenuOutline size={22} aria-hidden="true" />
               </button>
               <p className={styles.topbarEyebrow}>Dashboard / {pageTitle}</p>
             </div>
             <div className={styles.topbarActions}>
               <Link className={styles.homeLink} to="/mainLayout">
-                Về trang chủ
+                Back to the homepage
               </Link>
             </div>
           </header>
 
-          <section className={styles.content} aria-label={`Nội dung ${pageTitle}`}>
+          <section className={styles.content} aria-label={`Content ${pageTitle}`}>
             {pageContent}
           </section>
         </div>

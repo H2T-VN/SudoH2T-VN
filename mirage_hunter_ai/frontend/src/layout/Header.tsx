@@ -9,7 +9,7 @@ const titles: Record<string, { eyebrow: string; title: string }> = {
   '/models': { eyebrow: 'MODEL REGISTRY', title: 'Models' },
   '/datasets': { eyebrow: 'DATA LIBRARY', title: 'Datasets' },
   '/hunts': { eyebrow: 'ROBUSTNESS SEARCH', title: 'Hunts' },
-  '/hunts/new': { eyebrow: 'NEW HUNT', title: 'Tạo Hunt' },
+  '/hunts/new': { eyebrow: 'NEW HUNT', title: "Create hunt" },
   '/baseline': { eyebrow: 'BASELINE', title: 'Baseline' },
   '/failures': { eyebrow: 'FAILURE EXPLORER', title: 'Failures' },
   '/comparisons/models': { eyebrow: 'MODEL COMPARISON', title: 'Model comparison' },
@@ -36,12 +36,12 @@ export function Header({ onMenu, darkMode, onToggleTheme }: HeaderProps) {
   }
 
   return <header className="topbar">
-    <div className="topbar__left"><button className="icon-button mobile-menu" onClick={onMenu} aria-label="Mở menu"><Icon name="menu" size={21} /></button><Link className="topbar__brand" to="/"><span className="topbar__brand-mark">M</span><span>MirageHunter <em>AI</em></span></Link><span className="topbar__divider" /><div className="page-heading"><span className="eyebrow">{meta.eyebrow}</span><h1>{meta.title}</h1></div></div>
+    <div className="topbar__left"><button className="icon-button mobile-menu" onClick={onMenu} aria-label="Open menu"><Icon name="menu" size={21} /></button><Link className="topbar__brand" to="/"><span className="topbar__brand-mark">M</span><span>MirageHunter <em>AI</em></span></Link><span className="topbar__divider" /><div className="page-heading"><span className="eyebrow">{meta.eyebrow}</span><h1>{meta.title}</h1></div></div>
     <div className="topbar__actions">
-      <form className="search-box" onSubmit={handleSearch}><Icon name="search" size={17} /><input aria-label="Tìm kiếm" placeholder="Tìm kiếm…" value={query} onChange={(event) => setQuery(event.target.value)} /><kbd>⌘ K</kbd></form>
-      <button className="language-button" onClick={() => setLanguage((current) => current === 'VI' ? 'EN' : 'VI')} aria-label="Đổi ngôn ngữ">{language}<Icon name="chevron" size={13} /></button>
-      <button className="icon-button" onClick={onToggleTheme} aria-label={darkMode ? 'Bật chế độ sáng' : 'Bật chế độ tối'}><Icon name={darkMode ? 'sun' : 'moon'} size={18} /></button>
-      <button className="icon-button notification-button" aria-label="Thông báo"><Icon name="bell" size={18} /><span /></button>
+      <form className="search-box" onSubmit={handleSearch}><Icon name="search" size={17} /><input aria-label="Search" placeholder="Search…" value={query} onChange={(event) => setQuery(event.target.value)} /><kbd>⌘ K</kbd></form>
+      <button className="language-button" onClick={() => setLanguage((current) => current === 'VI' ? 'EN' : 'VI')} aria-label="Change language">{language}<Icon name="chevron" size={13} /></button>
+      <button className="icon-button" onClick={onToggleTheme} aria-label={darkMode ? "Switch to light mode" : "Switch to dark mode"}><Icon name={darkMode ? 'sun' : 'moon'} size={18} /></button>
+      <button className="icon-button notification-button" aria-label="Notifications"><Icon name="bell" size={18} /><span /></button>
       <Badge tone="info">DEMO</Badge>
     </div>
   </header>

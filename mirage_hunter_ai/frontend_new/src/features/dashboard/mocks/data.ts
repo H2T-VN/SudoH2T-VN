@@ -1,13 +1,13 @@
 import type { DatasetRecord, HealthData, ModelRecord, StrategyOption } from "../services/types";
 
 export const mockHealth: HealthData = {
-  status: "Chưa có",
-  service: "Dữ liệu mẫu",
-  onnx_runtime: "Chưa có",
-  queue: "Chưa có",
-  ram: "Chưa có",
-  cpu: "Chưa có",
-  version: "Chưa có",
+  status: "Unavailable",
+  service: "Sample data",
+  onnx_runtime: "Unavailable",
+  queue: "Unavailable",
+  ram: "Unavailable",
+  cpu: "Unavailable",
+  version: "Unavailable",
 };
 
 export const mockModels: ModelRecord[] = [
@@ -15,25 +15,25 @@ export const mockModels: ModelRecord[] = [
     id: "demo-mobilenet-v3",
     name: "MobileNetV3-Small",
     architecture: "CNN · ONNX",
-    task: "Phân loại ảnh",
+    task: "Classification of the photograph",
     class_count: 5,
     size_mb: 9.8,
     approved: true,
     source: "demo",
-    description: "Model demo cho workflow kiểm thử độ bền.",
-    validation: "Bundle demo đã có metadata tối thiểu.",
+    description: "Demo model for workflow testing of durability.",
+    validation: "The demo bundle has minimal metadata.",
   },
   {
     id: "demo-resnet-50",
     name: "ResNet-50",
     architecture: "CNN · ONNX",
-    task: "Phân loại ảnh",
+    task: "Classification of the photograph",
     class_count: 5,
     size_mb: 97.6,
     approved: true,
     source: "demo",
-    description: "Model demo dùng để đối chiếu cùng label map.",
-    validation: "Bundle demo đã có metadata tối thiểu.",
+    description: "The demo model is used to compare the label map.",
+    validation: "The demo bundle has minimal metadata.",
   },
 ];
 
@@ -41,7 +41,7 @@ export const mockDatasets: DatasetRecord[] = [
   {
     id: "demo-imagenette-test",
     name: "Imagenette test",
-    format: "Ảnh + labels.csv",
+    format: "Images + labels.csv",
     image_count: 3925,
     class_count: 10,
     classes: ["tench", "English springer", "cassette player", "chain saw", "church", "French horn", "garbage truck", "gas pump", "golf ball", "parachute"],
@@ -60,22 +60,22 @@ export const mockDatasets: DatasetRecord[] = [
     preview_images: ["/example-dog.jpg", "/example-dog.jpg", "/example-dog.jpg"],
     source: "demo",
     validation_issues: [],
-    updated_at: "Dữ liệu mẫu",
+    updated_at: "Sample data",
   },
 ];
 
 export const mockStrategies: StrategyOption[] = [
-  { id: "random", label: "Random Search", description: "Chọn ngẫu nhiên biến đổi và cường độ trong không gian đã khai báo." },
-  { id: "tpe", label: "TPE Only", description: "Ưu tiên vùng tham số có tín hiệu tốt hơn từ các lượt trước." },
-  { id: "linucb", label: "LinUCB Only", description: "Chọn biến đổi theo tín hiệu ngữ cảnh và mức độ bất định." },
-  { id: "hybrid", label: "Hybrid LinUCB + TPE", description: "Kết hợp hai tín hiệu tìm kiếm; không mặc định tốt hơn mọi strategy." },
+  { id: "random", label: "Random Search", description: "Randomly selected variations and intensities in the space have been reported." },
+  { id: "tpe", label: "TPE Only", description: "The priority parameters have better signals than the previous rounds." },
+  { id: "linucb", label: "LinUCB Only", description: "Choose the variance according to the context signal and the degree of uncertainty." },
+  { id: "hybrid", label: "Hybrid LinUCB + TPE", description: "Combine the two search signals; no default is better than any strategy." },
 ];
 
 export const mockTransforms = [
-  { id: "brightness", label: "brightness", description: "Thay đổi độ sáng" },
-  { id: "blur", label: "blur", description: "Làm mờ ảnh" },
-  { id: "noise", label: "noise", description: "Thêm nhiễu" },
-  { id: "jpeg", label: "JPEG", description: "Nén JPEG" },
+  { id: "brightness", label: "brightness", description: "Changes in brightness" },
+  { id: "blur", label: "blur", description: "Blur the image" },
+  { id: "noise", label: "noise", description: "Add noise" },
+  { id: "jpeg", label: "JPEG", description: "Printing of JPEG" },
 ];
 
 export const mockHuntDefaults = {

@@ -55,10 +55,10 @@ function makeError(code: string, message: string, hint: string): ApiError {
 
 function classifyStatus(status: number): ApiError {
   if (status >= 400 && status < 500) {
-    return makeError(`HTTP_${status}`, `Backend từ chối yêu cầu (HTTP ${status}).`, "Kiểm tra dữ liệu gửi lên và hợp đồng endpoint.");
+    return makeError(`HTTP_${status}`, `Backend refuses to request (HTTP) ${status}).`, "Check the data sent up and contract the endpoint.");
   }
 
-  return makeError(`HTTP_${status}`, `Backend gặp lỗi khi xử lý yêu cầu (HTTP ${status}).`, "Kiểm tra log backend hoặc thử lại sau.");
+  return makeError(`HTTP_${status}`, `Backend has an error processing request (HTTP) ${status}).`, "Check the backend log or try again later.");
 }
 
 function normalizeBody(body: unknown): BodyInit | undefined {
@@ -119,8 +119,8 @@ async function request<T>(path: string, options: RequestOptions = {}, fallback?:
   } catch (error) {
     const timedOut = error instanceof DOMException && error.name === "AbortError";
     const apiError = timedOut
-      ? makeError("TIMEOUT", "Backend không phản hồi trong 8 giây.", "Kiểm tra cold start, URL API và trạng thái service rồi thử lại.")
-      : makeError("NETWORK_ERROR", "Không thể kết nối tới backend.", "Kiểm tra VITE_API_URL, CORS và service FastAPI rồi thử lại.");
+      ? makeError("TIMEOUT", "The backend did not respond within 8 seconds.", "Check cold start, API URL and service status and try again.")
+      : makeError("NETWORK_ERROR", "Can't connect to the backend.", "Check the VITE_API_URL, CORS and the FastAPI service and try again.");
     const meta: ApiMeta = { status: null, durationMs: Math.round(performance.now() - startedAt) };
 
     if (fallback !== undefined) {
@@ -136,7 +136,7 @@ async function request<T>(path: string, options: RequestOptions = {}, fallback?:
 
 function invalidResponse<T>(endpoint: string, source: "api" | "mock", meta?: ApiMeta): ApiResult<T> {
   return errorResult(
-    makeError("INVALID_RESPONSE", `Dữ liệu trả về từ ${endpoint} không đúng hình dạng mong đợi.`, "Đối chiếu response với contract API rồi thử lại."),
+    makeError("INVALID_RESPONSE", `Data returned from ${endpoint} has an unexpected format.`, "Compare the response to the contract API and try again."),
     source,
     meta,
   );

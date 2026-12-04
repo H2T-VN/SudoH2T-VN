@@ -32,7 +32,7 @@ export function useApi<T>(requester: () => Promise<ApiResult<T>>): UseApiState<T
         setData(result.data ?? null);
         setError(null);
       } else {
-        setError(result.error ?? { code: "UNKNOWN_ERROR", message: "Không nhận được dữ liệu từ backend.", hint: "Thử lại hoặc kiểm tra contract API." });
+        setError(result.error ?? { code: "UNKNOWN_ERROR", message: "Not getting the data from the backend.", hint: "Re-test or test the API contract." });
       }
     });
 

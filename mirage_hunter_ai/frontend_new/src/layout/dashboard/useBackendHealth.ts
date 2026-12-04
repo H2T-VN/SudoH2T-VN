@@ -26,7 +26,7 @@ export function useBackendHealth(): BackendHealth {
           setHealth("online");
         } else if (active) {
           if (!isMockEnabled && lastHealth.current !== "offline") {
-            console.warn("[Mirage Hunter] Backend chưa phản hồi.");
+            console.warn("[Mirage Hunter] Backend has not responded.");
           }
           lastHealth.current = "offline";
           setHealth("offline");
@@ -34,7 +34,7 @@ export function useBackendHealth(): BackendHealth {
       } catch {
         if (active) {
           if (!isMockEnabled && lastHealth.current !== "offline") {
-            console.warn("[Mirage Hunter] Backend chưa phản hồi.");
+            console.warn("[Mirage Hunter] Backend has not responded.");
           }
           lastHealth.current = "offline";
           setHealth("offline");

@@ -17,7 +17,7 @@ function createInitialRun(runId: string, config: HuntConfig): HuntRun {
     dataset_id: config.dataset_id,
     strategies: config.strategies,
     transforms: config.transforms,
-    logs: [{ timestamp: "--:--:--", message: "Dữ liệu mẫu: run đã được tạo, chưa có inference thật.", level: "info" }],
+    logs: [{ timestamp: "--:--:--", message: "Sample data: the quake was created, no real inference.", level: "info" }],
     failures_over_inference: [],
     transform_priority: [],
     tpe_narrowing: [],
@@ -67,6 +67,6 @@ export function getMockRun(runId: string): HuntRun {
 export function cancelMockRun(runId: string): HuntRun {
   const run = getMockRun(runId);
   run.status = "cancelled";
-  run.logs = [...run.logs, { timestamp: "--:--:--", message: "Dữ liệu mẫu: run đã được hủy ở giao diện.", level: "warning" }];
+  run.logs = [...run.logs, { timestamp: "--:--:--", message: "Sample data: the tremor was cancelled at the interface.", level: "warning" }];
   return run;
 }

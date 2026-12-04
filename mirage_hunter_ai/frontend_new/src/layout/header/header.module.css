@@ -7,7 +7,7 @@
   box-shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
 }
 
-/* Layout: [Logo] ....auto.... [Nav] [Search] [Settings] [Kiểm thử] */
+/* Layout: [Logo] ....auto.... [Nav] [Search] [Settings] [Testing] */
 .container {
   position: relative;
   z-index: 2;
@@ -102,7 +102,7 @@
   min-width: 0;
   flex-direction: column;
   align-items: flex-start;
-  margin-right: auto; /* đẩy toàn bộ nhóm còn lại sang phải */
+  margin-right: auto; /* Push the remaining controls to the right */
 }
 
 .brand {
@@ -423,7 +423,7 @@
     gap: 12px 16px;
   }
 
-  /* Hàng 1: logo + hamburger + actions. Hàng 2: ô tìm kiếm full width */
+  /* First row: logo, menu, and actions. Second row: full-width search */
   .searchBar {
     order: 1;
     flex: 1 1 100%;

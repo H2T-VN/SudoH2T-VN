@@ -1,6 +1,6 @@
 import styles from "./dashboardComponents.module.css";
 
-export function LoadingSkeleton({ label = "Đang tải dữ liệu…" }: { label?: string }) {
+export function LoadingSkeleton({ label = "Loading the data..." }: { label?: string }) {
   return (
     <section className={styles.loadingState} aria-live="polite" aria-busy="true">
       <div className={styles.skeleton}>

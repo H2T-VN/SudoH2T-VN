@@ -4,7 +4,7 @@ import styles from "./dashboardComponents.module.css";
 
 export function Tabs<T extends string>({ items, active, onChange }: { items: Array<{ id: T; label: string }>; active: T; onChange: (id: T) => void }) {
   return (
-    <div className={styles.tabs} role="tablist" aria-label="Lựa chọn chế độ xem">
+    <div className={styles.tabs} role="tablist" aria-label="Choose the mode">
       {items.map((item) => (
         <button className={`${styles.tab} ${active === item.id ? styles.tabActive : ""}`} key={item.id} type="button" role="tab" aria-selected={active === item.id} onClick={() => onChange(item.id)}>
           {item.label}

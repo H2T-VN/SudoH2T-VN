@@ -25,7 +25,7 @@ export function ModelsPage() {
   const selectedModel = models.data?.find((model) => model.id === selectedModelId);
 
   const handleUpload = () => {
-    setWizardNotice("Wizard tải model sẽ được gắn ở Giai đoạn 3. Chưa có bundle nào được gửi lên backend.");
+    setWizardNotice("The model upload wizard is planned for Phase 3. This form has not sent a bundle to the backend.");
   };
 
   const selectModel = (model: ModelRecord) => {
@@ -36,38 +36,38 @@ export function ModelsPage() {
   return (
     <div className={styles.stack}>
       <PageHeader
-        eyebrow="CHUẨN BỊ KIỂM THỬ"
-        title="Mô hình"
-        description="Chọn model đang dùng cho các màn hình Hunt và theo dõi tiến trình. Metadata không thay thế kết quả đo."
+        eyebrow="TEST SETUP"
+        title="Models"
+        description="Select the model that is being used for the Hunt screens and track the progress."
         isMock={models.isMock}
-        action={<Button disabled={!publicModelUploadAllowed} title={publicModelUploadAllowed ? "Mở wizard tải model ở Giai đoạn 3" : "Bật flag ở Trạng thái hệ thống để mở khóa."} onClick={handleUpload} startIcon={<IoCloudUploadOutline aria-hidden="true" />}>Tải model lên</Button>}
+        action={<Button disabled={!publicModelUploadAllowed} title={publicModelUploadAllowed ? "Open the download wizard in Phase 3." : "Turn the flag on system mode to unlock."} onClick={handleUpload} startIcon={<IoCloudUploadOutline aria-hidden="true" />}>Upload model</Button>}
       />
 
-      {selectedModel ? <div className={styles.notice} role="status"><IoCheckmarkCircleOutline aria-hidden="true" /><span>Model đang dùng: <strong>{selectedModel.name}</strong>. Lựa chọn này được lưu phía client.</span></div> : null}
+      {selectedModel ? <div className={styles.notice} role="status"><IoCheckmarkCircleOutline aria-hidden="true" /><span>Selected model: <strong>{selectedModel.name}</strong>This option is saved to the client.</span></div> : null}
       {wizardNotice ? <div className={styles.lockedNote} role="status">{wizardNotice}</div> : null}
 
       <section className={styles.sectionCard}>
-        <Tabs items={[{ id: "demo", label: "Demo" }, { id: "mine", label: "Model của tôi" }]} active={tab} onChange={setTab} />
+        <Tabs items={[{ id: "demo", label: "Demo" }, { id: "mine", label: "My models" }]} active={tab} onChange={setTab} />
         <div className={styles.scrollList}>
-          {models.loading ? <LoadingSkeleton label="Đang tải danh sách model…" /> : null}
+          {models.loading ? <LoadingSkeleton label="Loading models…" /> : null}
           {models.error ? <ErrorState error={models.error} onRetry={models.retry} /> : null}
-          {!models.loading && !models.error && !items.length ? <EmptyState title={tab === "demo" ? "Chưa có model demo" : "Chưa có model của tôi"} description={tab === "demo" ? "Backend chưa trả danh sách model demo." : "Tải bundle model lên sau khi bật flag bảo mật và hoàn thiện wizard."} action={<Button disabled={!publicModelUploadAllowed} onClick={handleUpload}>Tải model lên</Button>} /> : null}
+          {!models.loading && !models.error && !items.length ? <EmptyState title={tab === "demo" ? "There's no demo yet." : "No uploaded models"} description={tab === "demo" ? "Backend hasn't paid for the demo list yet." : "Model upload will be available once the upload workflow is enabled."} action={<Button disabled={!publicModelUploadAllowed} onClick={handleUpload}>Upload model</Button>} /> : null}
           {!models.loading && !models.error && items.length ? (
             <div className={styles.modelGrid}>
               {items.map((model) => (
                 <button className={`${styles.modelCard} ${selectedModelId === model.id ? styles.modelCardSelected : ""}`} key={model.id} type="button" onClick={() => selectModel(model)} aria-pressed={selectedModelId === model.id}>
                   <div className={styles.modelCardHeader}>
                     <span className={styles.modelMark} aria-hidden="true"><IoCubeOutline size={19} /></span>
-                    <Badge tone={model.approved ? "success" : "neutral"} dot>{model.approved ? "Đã duyệt" : "Demo"}</Badge>
+                    <Badge tone={model.approved ? "success" : "neutral"} dot>{model.approved ? "Approved" : "Demo"}</Badge>
                   </div>
                   <div><h2>{model.name}</h2><p>{model.description}</p></div>
                   <div className={styles.metaGrid}>
-                    <div><span>Kiến trúc</span><strong>{model.architecture || "Chưa có"}</strong></div>
-                    <div><span>Tác vụ</span><strong>{model.task || "Chưa có"}</strong></div>
-                    <div><span>Số lớp</span><strong>{model.class_count ?? "Chưa có"}</strong></div>
-                    <div><span>Kích thước</span><strong>{model.size_mb === null ? "Chưa có" : `${model.size_mb} MB`}</strong></div>
+                    <div><span>Architecture</span><strong>{model.architecture || "Unavailable"}</strong></div>
+                    <div><span>Task</span><strong>{model.task || "Unavailable"}</strong></div>
+                    <div><span>Classes</span><strong>{model.class_count ?? "Unavailable"}</strong></div>
+                    <div><span>Size</span><strong>{model.size_mb === null ? "Unavailable" : `${model.size_mb} MB`}</strong></div>
                   </div>
-                  {selectedModelId === model.id ? <span className={styles.selectedMarker}>Đang dùng trong Dashboard</span> : null}
+                  {selectedModelId === model.id ? <span className={styles.selectedMarker}>Selected in dashboard</span> : null}
                 </button>
               ))}
             </div>

@@ -39,34 +39,34 @@ export interface DashboardMenuGroup {
 
 export const dashboardMenuGroups: DashboardMenuGroup[] = [
   {
-    items: [{ id: "overview", label: "Tổng quan", icon: IoStatsChartOutline }],
+    items: [{ id: "overview", label: "Overview", icon: IoStatsChartOutline }],
   },
   {
-    label: "Chuẩn bị kiểm thử",
+    label: "Prepare a test",
     items: [
-      { id: "models", label: "Mô hình", icon: IoCubeOutline },
-      { id: "datasets", label: "Dữ liệu kiểm thử", icon: IoLayersOutline },
-      { id: "baseline", label: "Đánh giá gốc", icon: IoStatsChartOutline },
+      { id: "models", label: "Models", icon: IoCubeOutline },
+      { id: "datasets", label: "Test data", icon: IoLayersOutline },
+      { id: "baseline", label: "Clean evaluation", icon: IoStatsChartOutline },
     ],
   },
   {
-    label: "Săn lỗi",
+    label: "Find failures",
     items: [
-      { id: "hunt", label: "Cấu hình Hunt", icon: IoLocateOutline },
-      { id: "monitor", label: "Theo dõi tiến trình", icon: IoTimeOutline, live: true },
+      { id: "hunt", label: "Configure Hunt", icon: IoLocateOutline },
+      { id: "monitor", label: "Monitoring the progress", icon: IoTimeOutline, live: true },
     ],
   },
   {
-    label: "Kết quả",
+    label: "Results",
     items: [
       { id: "failures", label: "Failure Explorer", icon: IoAlertCircleOutline },
-      { id: "reports", label: "Báo cáo & xuất file", icon: IoCloudDownloadOutline },
+      { id: "reports", label: "Report & export files", icon: IoCloudDownloadOutline },
     ],
   },
   {
-    label: "Hệ thống",
+    label: "System",
     items: [
-      { id: "status", label: "Trạng thái hệ thống", icon: IoCheckmarkCircleOutline },
+      { id: "status", label: "System status", icon: IoCheckmarkCircleOutline },
     ],
   },
 ];

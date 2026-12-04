@@ -14,13 +14,13 @@ export function TerminalLog({ entries }: { entries: HuntLogEntry[] }) {
   }, [autoScroll, entries]);
 
   return (
-    <section className={styles.terminal} aria-label="Nhật ký tiến trình">
+    <section className={styles.terminal} aria-label="Progress log">
       <div className={styles.terminalHeader}>
         <span>Terminal log</span>
-        <button type="button" onClick={() => setAutoScroll((current) => !current)}>{autoScroll ? "Tạm dừng cuộn" : "Bật cuộn tự động"}</button>
+        <button type="button" onClick={() => setAutoScroll((current) => !current)}>{autoScroll ? "Pause auto-scroll" : "Enable auto-scroll"}</button>
       </div>
       <pre className={styles.terminalBody} ref={bodyRef} aria-live="polite">
-        {entries.length ? entries.map((entry) => `[${entry.timestamp}] ${entry.message}`).join("\n") : "Chưa có log từ backend."}
+        {entries.length ? entries.map((entry) => `[${entry.timestamp}] ${entry.message}`).join("\n") : "No logs from the backend."}
       </pre>
     </section>
   );

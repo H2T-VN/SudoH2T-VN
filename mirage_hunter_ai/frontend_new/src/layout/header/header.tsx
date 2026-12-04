@@ -31,7 +31,7 @@ const Header = () => {
       <div className={styles.container}>
         {/* Logo (left) */}
         <div className={styles.brandBlock}>
-          <Link className={styles.brand} to={HOME_PATH} aria-label="Mirage Hunter AI - Trang chủ">
+          <Link className={styles.brand} to={HOME_PATH} aria-label="MirageHunter AI home">
             <span className={`${styles["brand-shimmer"]} ${styles.logoName}`}>Mirage Hunter</span>{" "}
             <span className={`${styles["brand-shimmer"]} ${styles.logoAccent}`}>AI</span>
           </Link>
@@ -39,10 +39,10 @@ const Header = () => {
         </div>
 
         {/* Nav (desktop) */}
-        <nav className={styles.nav} aria-label="Điều hướng chính">
-          <a href="#about">Giới thiệu</a>
+        <nav className={styles.nav} aria-label="Main navigation">
+          <a href="#about">About</a>
           <a href="#demo">Demo</a>
-          <a href="#history">Lịch sử lỗi</a>
+          <a href="#history">The history of the error</a>
           <a href="#docs">Docs</a>
            <Link
             to="/dashboard">Dashboard</Link>
@@ -50,17 +50,17 @@ const Header = () => {
 
         {/* Nav (mobile / tablet hamburger) */}
         <details className={styles.mobileNav}>
-          <summary aria-label="Mở menu điều hướng">
+          <summary aria-label="Open the navigation menu">
             <span className={styles.menuIcon} aria-hidden="true">
               <span />
               <span />
               <span />
             </span>
           </summary>
-          <nav className={styles.mobileMenu} aria-label="Điều hướng chính">
-            <a href="#about">Giới thiệu</a>
+          <nav className={styles.mobileMenu} aria-label="Main navigation">
+            <a href="#about">About</a>
             <a href="#demo">Demo</a>
-            <a href="#history">Lịch sử lỗi</a>
+            <a href="#history">The history of the error</a>
             <a href="#docs">Docs</a>
              <Link
               to="/dashboard">Dashboard</Link>
@@ -79,11 +79,11 @@ const Header = () => {
               type="search"
               name="q"
               defaultValue={searchParams.get("q") ?? ""}
-              placeholder="Tìm kiếm..."
-              aria-label="Từ khóa tìm kiếm"
+              placeholder="Search..."
+              aria-label="Keyword search"
             />
           </div>
-          <button className={styles.searchButton} type="submit" aria-label="Tìm kiếm">
+          <button className={styles.searchButton} type="submit" aria-label="Search">
             <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
               <circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" strokeWidth="1.8" />
               <path d="m16 16 4 4" fill="none" stroke="currentColor" strokeLinecap="round" strokeWidth="1.8" />
@@ -93,17 +93,17 @@ const Header = () => {
 
         {/* Settings + CTA */}
         <div className={styles.actions}>
-          <Link className={styles.control} to="/settings" aria-label="Cài đặt">
+          <Link className={styles.control} to="/settings" aria-label="Settings">
             <IoSettingsSharp size={20} aria-hidden="true" />
           </Link>
 
           <Link className={styles.actionButton} to="/hunts/new">
-            Kiểm thử nhanh
+            Quick test
           </Link>
         </div>
       </div>
 
-      <div className={styles.marquee} role="region" aria-label="Thông tin thương hiệu và bản quyền">
+      <div className={styles.marquee} role="region" aria-label="Brand and copyright information">
         <div className={styles.marqueeViewport}>
           <div className={styles.marqueeTrack} aria-hidden="true">
             {marqueeCopies.map((copy) => (

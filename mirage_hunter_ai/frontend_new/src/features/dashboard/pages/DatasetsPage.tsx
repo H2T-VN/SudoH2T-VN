@@ -44,14 +44,14 @@ export function DatasetsPage() {
 
   const handleUpload = async () => {
     if (!csvFile || !imageFiles.length) {
-      setUploadError("Thiếu file để tải dataset: cần một labels.csv và ít nhất một ảnh trong cùng bundle.");
+      setUploadError("Lack of files to download the dataset: need a labels.csv and at least one photo in the same bundle.");
       return;
     }
 
     const validationIssues = await validateBundle(csvFile, imageFiles, files.filter((file) => file !== csvFile && !imageFiles.includes(file)));
     if (validationIssues.length) {
       setUploadIssues(validationIssues);
-      setUploadError("Bundle chưa hợp lệ. Sửa từng dòng được nêu dưới đây rồi thử lại.");
+      setUploadError("The bundle is invalid, so check the lines below and try again.");
       return;
     }
 
@@ -64,74 +64,74 @@ export function DatasetsPage() {
     setUploading(false);
 
     if (!result.ok) {
-      setUploadError(`${result.error?.message ?? "Backend không nhận dataset."} ${result.error?.hint ?? ""}`.trim());
+      setUploadError(`${result.error?.message ?? "The backend does not receive the dataset."} ${result.error?.hint ?? ""}`.trim());
       return;
     }
 
     if (result.data) setSelectedDatasetId(result.data.id);
-    setUploadNotice(result.source === "mock" ? "Bundle chỉ được mô phỏng ở client; chưa có dataset nào được lưu lên backend." : "Backend đã nhận bundle dataset.");
+    setUploadNotice(result.source === "mock" ? "Bundles are only simulated in the client; no datasets are saved to the backend." : "Backend has received the bundle dataset.");
   };
 
   return (
     <div className={styles.stack}>
-      <PageHeader eyebrow="CHUẨN BỊ KIỂM THỬ" title="Dữ liệu kiểm thử" description="Chọn dataset demo hoặc chuẩn bị labels.csv và ảnh cho một phép thử có thể tái lập." isMock={datasets.isMock} />
+      <PageHeader eyebrow="TEST SETUP" title="Test data" description="Select a demo dataset or prepare labels.csv and photos for a replicable trial." isMock={datasets.isMock} />
 
-      <div className={styles.notice} role="alert"><IoAlertCircleOutline aria-hidden="true" /><span><strong>Không dùng dữ liệu train để báo cáo kết quả kiểm thử.</strong> Dataset phải tách khỏi dữ liệu đã dùng để huấn luyện model.</span></div>
+      <div className={styles.notice} role="alert"><IoAlertCircleOutline aria-hidden="true" /><span><strong>No train data is used to report test results.</strong> The dataset must be separated from the data used to train the model.</span></div>
 
       <section className={styles.sectionCard}>
-        <div className={styles.sectionHeader}><div><h2>Tải dataset</h2><p>Kéo thả labels.csv và thư mục ảnh vào vùng dưới đây.</p></div><IoCloudUploadOutline size={21} aria-hidden="true" /></div>
+        <div className={styles.sectionHeader}><div><h2>Upload dataset</h2><p>Drag the labels.csv and photo folder down to the bottom.</p></div><IoCloudUploadOutline size={21} aria-hidden="true" /></div>
         <label className={styles.dropzone} htmlFor="dataset-files" onDragOver={(event) => event.preventDefault()} onDrop={handleDrop}>
           <input id="dataset-files" ref={fileInput} type="file" accept=".csv,image/*" multiple onChange={handleFileChange} />
-          <strong>{files.length ? `${files.length} file đã chọn` : "Chọn hoặc kéo thả file vào đây"}</strong>
-          <span>Cần ít nhất một labels.csv và một ảnh. Hệ thống sẽ kiểm tra từng dòng khi backend hỗ trợ.</span>
+          <strong>{files.length ? `${files.length} file selected` : "Select or drag and drop files here."}</strong>
+          <span>It needs at least one labels.csv and one photo.</span>
         </label>
-        {files.length ? <p className={styles.muted}>CSV: {csvFile?.name ?? "Chưa có"} · Ảnh: {imageFiles.length}</p> : null}
+        {files.length ? <p className={styles.muted}>CSV: {csvFile?.name ?? "Unavailable"} · Image: {imageFiles.length}</p> : null}
         {uploadError ? <div className={styles.inlineError} role="alert">{uploadError}</div> : null}
         {uploadIssues.length ? <ul className={styles.validationList}>{uploadIssues.map((issue) => <li key={issue}>{issue}</li>)}</ul> : null}
         {uploadNotice ? <div className={styles.notice} role="status">{uploadNotice}</div> : null}
-        <div className={styles.cardActions}><Button onClick={handleUpload} disabled={uploading}>{uploading ? "Đang tải…" : "Tải dataset lên"}</Button><Button variant="secondary" onClick={() => fileInput.current?.click()}>Chọn file</Button></div>
+        <div className={styles.cardActions}><Button onClick={handleUpload} disabled={uploading}>{uploading ? "Loading up..." : "Upload dataset"}</Button><Button variant="secondary" onClick={() => fileInput.current?.click()}>Select the file</Button></div>
       </section>
 
       <section className={styles.sectionCard}>
-        <div className={styles.sectionHeader}><div><h2>Dataset khả dụng</h2><p>Chọn một dataset để dùng trong cấu hình Hunt.</p></div></div>
-        {datasets.loading ? <LoadingSkeleton label="Đang tải danh sách dataset…" /> : null}
+        <div className={styles.sectionHeader}><div><h2>Available dataset</h2><p>Select a dataset to use in Hunt configuration.</p></div></div>
+        {datasets.loading ? <LoadingSkeleton label="Loading datasets…" /> : null}
         {datasets.error ? <ErrorState error={datasets.error} onRetry={datasets.retry} /> : null}
-        {!datasets.loading && !datasets.error && !datasets.data?.length ? <EmptyState title="Chưa có dataset" description="Backend chưa trả danh sách dataset. Bạn có thể chuẩn bị bundle để tải lên." action={<Button onClick={() => fileInput.current?.click()}>Chọn dataset</Button>} /> : null}
+        {!datasets.loading && !datasets.error && !datasets.data?.length ? <EmptyState title="No data set yet" description="The backend has not returned any datasets. You can prepare a bundle for upload." action={<Button onClick={() => fileInput.current?.click()}>Select the dataset</Button>} /> : null}
         {!datasets.loading && !datasets.error && datasets.data?.length ? (
           <div className={styles.datasetGrid}>
             {datasets.data.map((dataset) => (
               <button className={`${styles.datasetCard} ${selectedDatasetId === dataset.id ? styles.datasetCardSelected : ""}`} key={dataset.id} type="button" onClick={() => setSelectedDatasetId(dataset.id)} aria-pressed={selectedDatasetId === dataset.id}>
-                <div className={styles.datasetCardHeader}><span className={styles.modelMark} aria-hidden="true"><IoLayersOutline size={19} /></span><Badge tone={dataset.source === "demo" ? "purple" : "success"}>{dataset.source === "demo" ? "Demo" : "Đã tải"}</Badge></div>
-                <div><h2>{dataset.name}</h2><p>{dataset.format} · {dataset.updated_at || "Chưa có thời điểm"}</p></div>
-                <div className={styles.metaGrid}><div><span>Số ảnh</span><strong>{dataset.image_count ?? "Chưa đo"}</strong></div><div><span>Số lớp</span><strong>{dataset.class_count ?? "Chưa đo"}</strong></div><div><span>Nhãn</span><strong>{dataset.classes.length || "Chưa có"}</strong></div><div><span>Trạng thái</span><strong>{dataset.validation_issues.length ? "Cần kiểm tra" : "Sẵn sàng"}</strong></div></div>
-                <div className={styles.previewGrid}>{dataset.preview_images.slice(0, 3).map((src, index) => <img key={`${src}-${index}`} src={src} alt={`Ảnh xem trước ${index + 1} của ${dataset.name}`} loading="lazy" />)}</div>
+                <div className={styles.datasetCardHeader}><span className={styles.modelMark} aria-hidden="true"><IoLayersOutline size={19} /></span><Badge tone={dataset.source === "demo" ? "purple" : "success"}>{dataset.source === "demo" ? "Demo" : "Loaded"}</Badge></div>
+                <div><h2>{dataset.name}</h2><p>{dataset.format} · {dataset.updated_at || "There's no time yet."}</p></div>
+                <div className={styles.metaGrid}><div><span>Images</span><strong>{dataset.image_count ?? "Not measured"}</strong></div><div><span>Classes</span><strong>{dataset.class_count ?? "Not measured"}</strong></div><div><span>The mark</span><strong>{dataset.classes.length || "Unavailable"}</strong></div><div><span>Status</span><strong>{dataset.validation_issues.length ? "Review needed" : "Ready"}</strong></div></div>
+                <div className={styles.previewGrid}>{dataset.preview_images.slice(0, 3).map((src, index) => <img key={`${src}-${index}`} src={src} alt={`Preview image ${index + 1} of ${dataset.name}`} loading="lazy" />)}</div>
                 {dataset.validation_issues.length ? <ul className={styles.validationList}>{dataset.validation_issues.map((issue) => <li key={issue}>{issue}</li>)}</ul> : null}
-                {selectedDatasetId === dataset.id ? <span className={styles.selectedMarker}>Đang dùng trong cấu hình Hunt</span> : null}
+                {selectedDatasetId === dataset.id ? <span className={styles.selectedMarker}>Selected for the hunt</span> : null}
               </button>
             ))}
           </div>
         ) : null}
       </section>
 
-      {selectedDataset ? <section className={styles.sectionCard} aria-labelledby="distribution-title"><div className={styles.sectionHeader}><div><h2 id="distribution-title">Phân bố lớp</h2><p>Biểu đồ mô tả số ảnh theo nhãn của dataset đang chọn.</p></div></div><DistributionChart dataset={selectedDataset} /></section> : null}
+      {selectedDataset ? <section className={styles.sectionCard} aria-labelledby="distribution-title"><div className={styles.sectionHeader}><div><h2 id="distribution-title">Distribution of classes</h2><p>The chart describes the number of images by label of the dataset being selected.</p></div></div><DistributionChart dataset={selectedDataset} /></section> : null}
     </div>
   );
 }
 
 async function validateBundle(csvFile: File, imageFiles: File[], unsupportedFiles: File[]): Promise<string[]> {
-  const issues: string[] = unsupportedFiles.map((file) => `Ảnh hỏng hoặc không hỗ trợ: ${file.name}. Chỉ nhận ảnh có định dạng JPG, PNG hoặc WebP.`);
+  const issues: string[] = unsupportedFiles.map((file) => `Damaged or unsupported: ${file.name}Only accept images in JPG, PNG or WebP format.`);
   const imageNames = new Set(imageFiles.map((file) => file.name.toLowerCase()));
-  issues.push(...imageFiles.filter((file) => file.size === 0).map((file) => `Ảnh hỏng: ${file.name} có kích thước 0 byte.`));
+  issues.push(...imageFiles.filter((file) => file.size === 0).map((file) => `Unreadable image: ${file.name} is 0 bytes.`));
 
   const text = await csvFile.text();
   const lines = text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean);
-  if (lines.length < 2) return [...issues, "CSV dòng 1: labels.csv cần có header và ít nhất một dòng dữ liệu."];
+  if (lines.length < 2) return [...issues, "CSV line 1: labels.csv needs to have a header and at least one data line."];
 
   const header = parseCsvLine(lines[0]).map((cell) => cell.toLowerCase());
   const imageIndex = header.findIndex((cell) => cell.includes("image") || cell.includes("file") || cell.includes("path"));
   const labelIndex = header.findIndex((cell) => cell.includes("label") || cell.includes("class"));
-  if (imageIndex < 0) issues.push("CSV dòng 1: thiếu cột image/file/path để đối chiếu ảnh.");
-  if (labelIndex < 0) issues.push("CSV dòng 1: thiếu cột label/class để đối chiếu label map.");
+  if (imageIndex < 0) issues.push("CSV line 1: missing the image/file/path column to match the image.");
+  if (labelIndex < 0) issues.push("CSV line 1: lacks the label/class column to match the label map.");
   if (imageIndex < 0 || labelIndex < 0) return issues;
 
   const counts = new Map<string, number>();
@@ -140,9 +140,9 @@ async function validateBundle(csvFile: File, imageFiles: File[], unsupportedFile
     const cells = parseCsvLine(line);
     const imageName = cells[imageIndex]?.trim() ?? "";
     const label = cells[labelIndex]?.trim() ?? "";
-    if (!imageName) issues.push(`CSV dòng ${rowNumber}: thiếu tên ảnh.`);
-    else if (![...imageNames].some((name) => name === imageName.toLowerCase() || name.endsWith(`/${imageName.toLowerCase()}`))) issues.push(`CSV dòng ${rowNumber}: thiếu ảnh "${imageName}" trong bundle.`);
-    if (!label) issues.push(`CSV dòng ${rowNumber}: nhãn không có trong label map.`);
+    if (!imageName) issues.push(`CSV line ${rowNumber}: missing image filename.`);
+    else if (![...imageNames].some((name) => name === imageName.toLowerCase() || name.endsWith(`/${imageName.toLowerCase()}`))) issues.push(`CSV line ${rowNumber}: missing image "${imageName}" trong bundle.`);
+    if (!label) issues.push(`CSV line ${rowNumber}: label not in the label map.`);
     else counts.set(label, (counts.get(label) ?? 0) + 1);
   });
 
@@ -150,7 +150,7 @@ async function validateBundle(csvFile: File, imageFiles: File[], unsupportedFile
   if (countValues.length > 1) {
     const min = Math.min(...countValues);
     const max = Math.max(...countValues);
-    if (min > 0 && max / min > mockValidationRules.maxClassRatio) issues.push(`Lệch lớp: lớp nhiều nhất có tỷ lệ lớn hơn ${mockValidationRules.maxClassRatio} lần lớp ít nhất. Kiểm tra sampling trước khi chạy Hunt.`);
+    if (min > 0 && max / min > mockValidationRules.maxClassRatio) issues.push(`Class: The largest class has the largest proportion ${mockValidationRules.maxClassRatio} times the smallest class. Check sampling before running the hunt.`);
   }
 
   return issues;
@@ -167,17 +167,17 @@ function DistributionChart({ dataset }: { dataset: DatasetRecord }) {
   const chartHeight = Math.max(120, dataset.distribution.length * rowHeight + 24);
 
   if (!dataset.distribution.length || max === 0) {
-    return <p className={styles.muted}>Chưa đo phân bố lớp.</p>;
+    return <p className={styles.muted}>Class distribution is not measured.</p>;
   }
 
   return (
     <div>
       <svg className={styles.chartSvg} viewBox={`0 0 ${chartWidth} ${chartHeight}`} role="img" aria-labelledby="distribution-chart-title distribution-chart-desc">
-        <title id="distribution-chart-title">Phân bố lớp của {dataset.name}</title>
-        <desc id="distribution-chart-desc">Mỗi thanh biểu thị số lượng ảnh theo nhãn; bảng bên dưới cung cấp cùng dữ liệu dạng văn bản.</desc>
+        <title id="distribution-chart-title">Distribution of class {dataset.name}</title>
+        <desc id="distribution-chart-desc">Each bar represents the number of images by label; the table below provides the same text-form data.</desc>
         {dataset.distribution.map((item, index) => { const y = 18 + index * rowHeight; const width = 420 * item.count / max; return <g key={item.label}><text x="0" y={y + 12} fill="var(--color-muted)" fontSize="12">{item.label}</text><rect x="180" y={y} width="420" height="14" rx="7" fill="var(--color-surface-muted)" /><rect x="180" y={y} width={width} height="14" rx="7" fill="var(--color-accent)" /><text x="616" y={y + 12} fill="var(--color-ink)" fontSize="12">{item.count}</text></g>; })}
       </svg>
-      <div className={styles.dataTableWrap}><table className={styles.dataTable}><caption className={styles.srOnly}>Bảng phân bố lớp</caption><thead><tr><th>Nhãn</th><th>Số ảnh</th></tr></thead><tbody>{dataset.distribution.map((item) => <tr key={item.label}><td>{item.label}</td><td><strong>{item.count}</strong></td></tr>)}</tbody></table></div>
+      <div className={styles.dataTableWrap}><table className={styles.dataTable}><caption className={styles.srOnly}>Class distribution chart</caption><thead><tr><th>The mark</th><th>Images</th></tr></thead><tbody>{dataset.distribution.map((item) => <tr key={item.label}><td>{item.label}</td><td><strong>{item.count}</strong></td></tr>)}</tbody></table></div>
     </div>
   );
 }

@@ -11,7 +11,7 @@ export function ErrorState({ error, onRetry }: { error: ApiError; onRetry?: () =
       <h2>{error.message}</h2>
       <code className={styles.errorCode}>{error.code}</code>
       <p className={styles.errorHint}>{error.hint}</p>
-      {onRetry ? <div className={styles.stateAction}><Button variant="secondary" size="sm" onClick={onRetry}>Thử lại</Button></div> : null}
+      {onRetry ? <div className={styles.stateAction}><Button variant="secondary" size="sm" onClick={onRetry}>Retry</Button></div> : null}
     </section>
   );
 }

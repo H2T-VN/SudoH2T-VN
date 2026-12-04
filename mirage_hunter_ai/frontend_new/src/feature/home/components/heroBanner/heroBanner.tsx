@@ -8,15 +8,13 @@ const HeroBanner = () => {
 
       <div className={styles.content}>
         <h1 id="hero-title" className={styles.title}>
-          Phát hiện lỗi mô hình
+          Find model failures
           <br />
-          <span>trước khi phát hành.</span>
+          <span>before it's released.</span>
         </h1>
 
         <p className={styles.description}>
-          Kiểm thử mô hình phân loại ảnh với các biến đổi như làm mờ,
-          thay đổi độ sáng và nén JPEG. Lưu các trường hợp dự đoán sai
-          để tái lập và kiểm tra lại.
+          Test the image classification model with variations such as dimming, changing brightness, and JPEG compression. Save the wrong prediction cases for reset and re-testing.
         </p>
 
         <div className={styles.actions}>
@@ -25,12 +23,12 @@ const HeroBanner = () => {
           </Link>
 
           <Link className={styles.secondaryButton} to="/models">
-            Tải model
+            Upload model
           </Link>
         </div>
       </div>
 
-      <figure className={styles.visual} aria-label="Ví dụ về các phép biến đổi ảnh">
+      <figure className={styles.visual} aria-label="Examples of photo transformations">
         <div className={`${styles.orbit} ${styles.orbitOuter}`} aria-hidden="true" />
         <div className={`${styles.orbit} ${styles.orbitInner}`} aria-hidden="true" />
 
@@ -55,7 +53,7 @@ const HeroBanner = () => {
         </div>
 
         <figcaption className={styles.caption}>
-          Thông số biến đổi dùng để kiểm thử mô hình
+          Conversion parameters used to test the model
         </figcaption>
       </figure>
     </section>

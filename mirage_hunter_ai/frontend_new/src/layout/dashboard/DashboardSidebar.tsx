@@ -6,9 +6,9 @@ import type { BackendHealth } from "./useBackendHealth";
 import styles from "./dashboardLayout.module.css";
 
 const healthLabels: Record<BackendHealth, string> = {
-  connecting: "Đang kết nối backend…",
-  online: "Backend đang chạy",
-  offline: "Backend chưa phản hồi",
+  connecting: "Connecting backend...",
+  online: "Backend is running.",
+  offline: "Backend not responding",
 };
 
 interface DashboardSidebarProps {
@@ -24,18 +24,18 @@ export function DashboardSidebar({ collapsed, mobileOpen, health, onCloseMobile,
 
   return (
     <>
-      <aside className={`${styles.sidebar} ${mobileOpen ? styles.sidebarOpen : ""}`} aria-label="Điều hướng Dashboard">
+      <aside className={`${styles.sidebar} ${mobileOpen ? styles.sidebarOpen : ""}`} aria-label="Navigate the Dashboard">
         <div className={styles.sidebarTop}>
-          <Link className={styles.logo} to="/mainLayout" onClick={onCloseMobile} aria-label="Về trang giới thiệu Mirage Hunter AI">
+          <Link className={styles.logo} to="/mainLayout" onClick={onCloseMobile} aria-label="Back to the MirageHunter AI home page">
             <span className={styles.logoMark}>MH</span>
             <span className={styles.logoText}>Mirage Hunter AI</span>
           </Link>
-          <button className={styles.mobileClose} type="button" onClick={onCloseMobile} aria-label="Đóng menu Dashboard">
+          <button className={styles.mobileClose} type="button" onClick={onCloseMobile} aria-label="Close the Dashboard menu">
             <IoClose size={20} aria-hidden="true" />
           </button>
         </div>
 
-        <nav className={styles.navigation} aria-label="Các mục Dashboard">
+        <nav className={styles.navigation} aria-label="Dashboard items">
           {dashboardMenuGroups.map((group) => (
             <div className={styles.menuGroup} key={group.label ?? "overview"}>
               {group.label ? <p className={styles.groupLabel}>{group.label}</p> : null}
@@ -57,7 +57,7 @@ export function DashboardSidebar({ collapsed, mobileOpen, health, onCloseMobile,
                     >
                       <Icon className={styles.menuIcon} size={19} aria-hidden="true" />
                       <span className={styles.menuLabel}>{item.label}</span>
-                      {item.live ? <span className={styles.liveDot} aria-label="Đang live" /> : null}
+                      {item.live ? <span className={styles.liveDot} aria-label="Live" /> : null}
                     </NavLink>
                   );
                 })}
@@ -75,15 +75,15 @@ export function DashboardSidebar({ collapsed, mobileOpen, health, onCloseMobile,
             className={styles.collapseButton}
             type="button"
             onClick={onToggleCollapsed}
-            aria-label={collapsed ? "Mở rộng sidebar" : "Thu gọn sidebar"}
-            title={collapsed ? "Mở rộng sidebar" : "Thu gọn sidebar"}
+            aria-label={collapsed ? "Expand the sidebar" : "Collapse sidebar"}
+            title={collapsed ? "Expand the sidebar" : "Collapse sidebar"}
           >
             {collapsed ? <IoChevronForward size={18} aria-hidden="true" /> : <IoChevronBack size={18} aria-hidden="true" />}
-            <span className={styles.toggleText}>{collapsed ? "Mở rộng sidebar" : "Thu gọn sidebar"}</span>
+            <span className={styles.toggleText}>{collapsed ? "Expand the sidebar" : "Collapse sidebar"}</span>
           </button>
         </div>
       </aside>
-      <button className={`${styles.overlay} ${mobileOpen ? styles.overlayVisible : ""}`} type="button" onClick={onCloseMobile} aria-label="Đóng menu Dashboard" />
+      <button className={`${styles.overlay} ${mobileOpen ? styles.overlayVisible : ""}`} type="button" onClick={onCloseMobile} aria-label="Close the Dashboard menu" />
     </>
   );
 }

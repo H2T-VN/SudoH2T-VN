@@ -11,7 +11,7 @@ export function ConfirmDialog({ title, description, confirmLabel, children, onCo
         <p>{description}</p>
         {children}
         <div className={styles.confirmActions}>
-          <Button variant="secondary" size="sm" onClick={onCancel}>Hủy bỏ</Button>
+          <Button variant="secondary" size="sm" onClick={onCancel}>Cancel</Button>
           <Button size="sm" onClick={onConfirm}>{confirmLabel}</Button>
         </div>
       </div>

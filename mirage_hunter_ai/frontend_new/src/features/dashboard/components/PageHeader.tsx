@@ -11,7 +11,7 @@ export function PageHeader({ eyebrow, title, description, isMock, action }: { ey
         <p className={styles.pageHeaderDescription}>{description}</p>
       </div>
       <div className={styles.pageHeaderMeta}>
-        {isMock ? <span className={styles.sampleBadge}>Dữ liệu mẫu</span> : null}
+        {isMock ? <span className={styles.sampleBadge}>Sample data</span> : null}
         {action}
       </div>
     </header>

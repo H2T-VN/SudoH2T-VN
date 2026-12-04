@@ -5,11 +5,11 @@ import { Tooltip } from "./Tooltip";
 import styles from "./dashboardComponents.module.css";
 
 const statusMeta: Record<ResultState, { label: string; description: string; icon: typeof IoAlertCircleOutline }> = {
-  confirmed_failure: { label: "Lỗi đã xác minh", description: "Đã có bằng chứng đủ để xác minh case lỗi.", icon: IoAlertCircleOutline },
-  candidate: { label: "Nghi vấn, chưa xác minh", description: "Case cần được xem xét thủ công trước khi kết luận.", icon: IoHelpCircleOutline },
-  baseline_incorrect: { label: "Sai sẵn từ ảnh gốc", description: "Mô hình đã sai trước khi áp dụng biến đổi; không tính là lỗi do biến đổi.", icon: IoRemoveCircleOutline },
-  not_failed: { label: "Vượt qua phép thử", description: "Mô hình vẫn giữ dự đoán theo tiêu chí của phép thử này.", icon: IoCheckmarkCircleOutline },
-  invalid: { label: "Phép thử không hợp lệ", description: "Không đủ điều kiện để dùng case này làm bằng chứng.", icon: IoShieldCheckmarkOutline },
+  confirmed_failure: { label: "Verified failure", description: "There's enough evidence to confirm the case.", icon: IoAlertCircleOutline },
+  candidate: { label: "Candidate · awaiting review", description: "Case needs to be handled before a conclusion is reached.", icon: IoHelpCircleOutline },
+  baseline_incorrect: { label: "Incorrect on the original image", description: "The model was wrong before the transformation was applied; it doesn't count as a fault of the transformation.", icon: IoRemoveCircleOutline },
+  not_failed: { label: "Pass", description: "The model retained its prediction for this trial.", icon: IoCheckmarkCircleOutline },
+  invalid: { label: "Invalid trial", description: "Not qualified to use this case as evidence.", icon: IoShieldCheckmarkOutline },
 };
 
 export function StatusBadge({ status }: { status: ResultState }) {
@@ -17,7 +17,7 @@ export function StatusBadge({ status }: { status: ResultState }) {
   const Icon = meta.icon;
 
   return (
-    <Tooltip label={`${meta.description} Độ tin cậy giảm không đồng nghĩa mô hình sai.`}>
+    <Tooltip label={`${meta.description} A decrease in reliability does not mean a wrong model.`}>
       <span className={`${styles.statusBadge} ${styles[`status-${status}`]}`}>
         <span className={styles.statusIcon} aria-hidden="true"><Icon size={15} /></span>
         <span>{meta.label}</span>

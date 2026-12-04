@@ -19,7 +19,7 @@ function writeStorage(key: string, value: string | null) {
     if (value === null) window.localStorage.removeItem(key);
     else window.localStorage.setItem(key, value);
   } catch {
-    // Client-side state vẫn hoạt động khi storage bị khóa.
+    // The client-side state is still active when storage is locked.
   }
 }
 

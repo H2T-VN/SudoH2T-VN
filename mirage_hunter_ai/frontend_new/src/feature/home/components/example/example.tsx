@@ -10,16 +10,16 @@ const imageSource =
 
 const examples = [
   {
-    title: "Ảnh gốc",
-    alt: "Chó Golden Retriever trong ảnh gốc",
-    prediction: "Chó",
+    title: "Original image",
+    alt: "Golden Retriever in the original photo",
+    prediction: "The dog.",
     blurred: false,
     correct: true,
   },
   {
-    title: "Ảnh sau khi làm mờ",
-    alt: "Cùng một chú chó Golden Retriever trong ảnh đã làm mờ",
-    prediction: "Mèo",
+    title: "Image after blur",
+    alt: "The same Golden Retriever dog in the photo has faded.",
+    prediction: "The cat.",
     blurred: true,
     correct: false,
   },
@@ -29,13 +29,11 @@ const Example = () => {
   return (
     <section id="demo" className={styles.section} aria-labelledby="example-title">
       <h2 id="example-title" className={styles.title}>
-        Mô hình có còn nhận diện đúng khi ảnh thay đổi?
+        Is the model still identifiable when it changes?
       </h2>
 
       <p className={styles.description}>
-        Mirage Hunter AI so sánh dự đoán trên ảnh gốc và ảnh đã biến đổi với
-        nhãn chuẩn. Khi mô hình dự đoán sai, hệ thống lưu thông số biến đổi để
-        có thể chạy lại và xác minh lỗi.
+        Mirage Hunter AI compares the predictions on the original and altered images to the standard label. When the model predicts incorrectly, the parameter storage system changes so that it can run back and verify the error.
       </p>
 
       <div className={styles.grid}>
@@ -59,15 +57,15 @@ const Example = () => {
                 <h3 className={styles.cardTitle}>{title}</h3>
 
                 <dl className={styles.details}>
-                  <dt>Nhãn chuẩn</dt>
-                  <dd>Chó</dd>
-                  <dt>Mô hình dự đoán</dt>
+                  <dt>Ground-truth label</dt>
+                  <dd>The dog.</dd>
+                  <dt>Model prediction</dt>
                   <dd>{prediction}</dd>
                 </dl>
 
                 <p className={`${styles.status} ${correct ? styles.correct : styles.incorrect}`}>
                   <StatusIcon size={18} aria-hidden="true" />
-                  {correct ? "Dự đoán đúng" : "Dự đoán sai"}
+                  {correct ? "The prediction is correct." : "Wrong prediction"}
                 </p>
               </div>
             </article>
@@ -76,12 +74,12 @@ const Example = () => {
       </div>
 
       <p className={styles.note}>
-        Ví dụ minh họa · Kết quả dự đoán giả lập
+        Example illustration · Simulated predictive results
       </p>
       <p className={styles.credit}>
-        Ảnh của <a href={imageSource}>Dirk Vorderstraße</a> ·{" "}
+        The picture of <a href={imageSource}>Dirk Vorderstraße</a> ·{" "}
         <a href="https://creativecommons.org/licenses/by/2.0/">CC BY 2.0</a> ·
-        {" "}Ảnh thứ hai được làm mờ.
+        {" "}The second image is blurred.
       </p>
     </section>
   );

@@ -12,7 +12,7 @@ export function DashboardPlaceholder({ pageId }: { pageId: DashboardPageId }) {
       <p className={styles.placeholderEyebrow}>Dashboard</p>
       <h1 id="dashboard-placeholder-title">{dashboardPageTitles[pageId]}</h1>
       <p className={styles.placeholderText}>
-        Màn hình này chưa có component nội dung. Gắn component vào <code>pages.{pageId}</code> để hiển thị dữ liệu.
+        This screen doesn't have any content components. <code>pages.{pageId}</code> to display the data.
       </p>
     </section>
   );

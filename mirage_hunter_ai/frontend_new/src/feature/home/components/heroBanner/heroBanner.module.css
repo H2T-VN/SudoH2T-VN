@@ -1,8 +1,8 @@
 /* =========================================================
    HERO – Mirage Hunter AI
-   - Title: màu trắng, căn phải
-   - Description: căn trái
-   - Khối visual: quỹ đạo 3D có chiều sâu
+   - Title: white, right-aligned
+   - Description: left-aligned
+   - Visual: 3D orbit with depth
    ========================================================= */
 
 .hero {
@@ -63,7 +63,7 @@
   animation: gridShift 24s linear infinite;
 }
 
-/* ---------- Nội dung bên trái ---------- */
+/* ---------- Left column content ---------- */
 
 .content {
   display: flex;
@@ -159,7 +159,7 @@
   outline-offset: 4px;
 }
 
-/* ---------- Khối visual 3D ---------- */
+/* ---------- 3D visual ---------- */
 
 .visual {
   position: relative;
@@ -176,7 +176,7 @@
   transition: transform 0.25s ease-out;
 }
 
-/* Vòng đứng, xoay quanh trục dọc */
+/* Upright ring rotates around the vertical axis */
 .visual::before {
   position: absolute;
   top: 47%;
@@ -191,7 +191,7 @@
   pointer-events: none;
 }
 
-/* Bóng sáng dưới sàn */
+/* Glow under the floor */
 .visual::after {
   position: absolute;
   bottom: 9%;
@@ -220,7 +220,7 @@
   border-radius: 50%;
 }
 
-/* Vệ tinh sáng chạy trên vòng */
+/* Lighted satellite travels along the ring */
 .orbit::after {
   position: absolute;
   top: -4px;
@@ -300,7 +300,7 @@
   font-size: 16px;
 }
 
-/* Mỗi thẻ một độ sâu (--z) khác nhau */
+/* Each card has a different depth (--z) */
 .nodeBrightness {
   --z: 80px;
   top: 14%;
@@ -491,7 +491,7 @@
   }
 }
 
-/* ---------- Giảm chuyển động ---------- */
+/* ---------- Reduced motion ---------- */
 
 @media (prefers-reduced-motion: reduce) {
   .hero::before,
