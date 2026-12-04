@@ -5,6 +5,7 @@ MirageHunter tests a trained image classifier under controlled changes to its in
 **Kiroween 2026 · Frankenstein · Team H2T**
 
 - [Devpost submission draft](docs/submission/DEVPOST.md)
+- [Render deployment and acceptance checks](docs/submission/RENDER.md)
 - [Demo video recording plan](docs/submission/DEMO_VIDEO.md)
 - [Original team proposal in Vietnamese](mirage_hunter_ai/docs/ai/references/product-readme-supplied.md)
 
@@ -18,7 +19,7 @@ The published demo run on the reviewed 92-image subset found one candidate in 30
 
 You need Docker and the two reviewed demo bundles. The model folder contains the ONNX file, manifest, class mapping, preprocessing and parity report. The dataset folder contains `images/` and `labels.csv`.
 
-1. Prepare the deployment bundle from the [Kaggle ONNX export](https://www.kaggle.com/code/hungdeptrai123456/h2t-miragehunter-02-export-verify-onnx/notebook?scriptVersionId=370485049) or reproduce it using the [training and export source](mirage_hunter_ai/experiments/). The team uses the reviewed 92-image Imagenette subset for the demo.
+1. Prepare the deployment bundle from the [Kaggle ONNX export](https://www.kaggle.com/code/hungdeptrai123456/h2t-miragehunter-02-export-verify-onnx/notebook?scriptVersionId=370485049) or reproduce it using the [training and export source](mirage_hunter_ai/experiments/). See [dataset preparation](mirage_hunter_ai/datasets/README.md) to rebuild the exact 92-image subset.
 2. From `mirage_hunter_ai/`, build the app. Mount the reviewed bundles locally or set the four bundle URL and SHA256 variables in [the example environment](mirage_hunter_ai/.env.example).
 
 ```sh

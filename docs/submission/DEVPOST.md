@@ -8,7 +8,7 @@
 - **Tagline** — Find reproducible image-classification failures before deployment.
 - **Built with** — React, TypeScript, Vite, FastAPI, SQLite, Python, ONNX Runtime, Optuna, NumPy, Pillow, Kaggle and Kiro IDE.
 - **Source** — [Public GitHub integration branch](https://github.com/H2T-VN/SudoH2T-VN/tree/kiroween-submission).
-- **Try it out** — Use the verified URL of the integrated web app. Verify the root renders MirageHunter and that Start hunt completes before adding this URL.
+- **Try it out** — Use the public URL after the [Render acceptance checks](RENDER.md) pass.
 - **Video** — Add the public YouTube URL of the real walkthrough. See [recording plan](DEMO_VIDEO.md).
 
 ## Inspiration
