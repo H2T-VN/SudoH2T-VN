@@ -2,12 +2,12 @@ import type { ConnectionState, HealthResponse } from '../types/api'
 
 export const mapHealthToConnection = (response: HealthResponse): ConnectionState => ({
   status: response.status.toUpperCase() === 'UP' ? 'UP' : 'DOWN',
-  label: response.status.toUpperCase() === 'UP' ? 'Đã kết nối' : 'Không khả dụng',
+  label: response.status.toUpperCase() === 'UP' ? "Connected" : "Not available",
   detail: response.service,
 })
 
 export const unavailableConnection = (message: string): ConnectionState => ({
   status: 'DOWN',
-  label: 'Không khả dụng',
+  label: "Not available",
   detail: message,
 })

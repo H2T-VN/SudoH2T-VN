@@ -7,14 +7,14 @@ export function ModelsPage() {
         <div>
           <p className="eyebrow">MODEL REGISTRY</p>
           <h2>Model</h2>
-          <p className="muted">Quản lý model và ánh xạ nhãn tương thích.</p>
+          <p className="muted">Modeling and mapping of the compatible label.</p>
         </div>
-        <span className="status-badge status-badge--warning">Chưa triển khai</span>
+        <span className="status-badge status-badge--warning">Not implemented</span>
       </section>
       <Card className="empty-state">
         <span className="empty-state__icon">◈</span>
-        <h3>Chưa triển khai</h3>
-        <p className="muted">Model registry, upload và kiểm tra label compatibility sẽ được bổ sung sau.</p>
+        <h3>Not implemented</h3>
+        <p className="muted">Model registry, upload and label compatibility checks will be added later.</p>
       </Card>
     </div>
   )

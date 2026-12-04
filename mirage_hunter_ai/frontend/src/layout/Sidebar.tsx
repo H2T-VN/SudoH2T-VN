@@ -1,10 +1,10 @@
 import { NavLink } from 'react-router-dom'
 
 const links = [
-  { to: '/', label: 'Tổng quan', icon: '⌂' },
-  { to: '/experiments/new', label: 'Thử nghiệm mới', icon: '＋' },
+  { to: '/', label: "Overview", icon: '⌂' },
+  { to: '/experiments/new', label: "New experiment", icon: '＋' },
   { to: '/models', label: 'Model', icon: '◈' },
-  { to: '/results', label: 'Kết quả', icon: '◫' },
+  { to: '/results', label: "Results", icon: '◫' },
   { to: '/minimization', label: 'Minimization', icon: '⌁' },
 ]
 
@@ -18,7 +18,7 @@ export function Sidebar() {
           <span>H2T AI robustness</span>
         </div>
       </div>
-      <nav className="sidebar__nav" aria-label="Điều hướng chính">
+      <nav className="sidebar__nav" aria-label="Main navigation">
         {links.map((link) => (
           <NavLink
             className={({ isActive }) => `nav-link${isActive ? ' nav-link--active' : ''}`}

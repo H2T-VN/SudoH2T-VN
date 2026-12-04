@@ -1,10 +1,10 @@
 import { useLocation } from 'react-router-dom'
 
 const pageTitles: Record<string, string> = {
-  '/': 'Tổng quan',
-  '/experiments/new': 'Tạo thử nghiệm',
+  '/': "Overview",
+  '/experiments/new': "Create experiment",
   '/models': 'Model',
-  '/results': 'Kết quả',
+  '/results': "Results",
   '/minimization': 'Minimization',
 }
 

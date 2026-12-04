@@ -146,8 +146,8 @@ and returns the **first** grid point where failure is reproduced. This is not th
 minimum severity; it is the lowest severity found within the budget.
 
 The comment in the code correctly states "Minimum FOUND, not global minimum." The spec
-(§5.6) allows this: "lưu ảnh gây lỗi nhẹ nhất tìm thấy trong ngân sách, tuyệt đối không
-gọi là tối ưu toàn cục."
+(§5.6) allows this: "Save the failure at the lowest severity found within the
+budget. Do not describe it as a global optimum." (English translation.)
 
 **Subtle issue:** Because the grid starts at 0 and increments, the first failure encountered
 is likely the minimum in the linear scan — which may be the global minimum if the failure
