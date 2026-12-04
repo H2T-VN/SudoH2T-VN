@@ -1,10 +1,11 @@
 import shutil
 import uuid
 
-from fastapi import APIRouter, File, Form, HTTPException, Request, UploadFile
+from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 
 from api import config, registry, upload
+from api.routes.deps import require_demo_operator
 from api.routes.models import read_limited
 from api.schemas import DatasetRecord
 
@@ -26,7 +27,7 @@ def dataset_image(dataset_id: str, index: int):
     return FileResponse(path, media_type="image/png" if path.suffix.lower() == ".png" else "image/jpeg")
 
 
-@router.post("/datasets", response_model=DatasetRecord, status_code=201)
+@router.post("/datasets", response_model=DatasetRecord, status_code=201, dependencies=[Depends(require_demo_operator)])
 async def upload_dataset(request: Request, file: UploadFile = File(...), name: str | None = Form(default=None)):
     if not (file.filename or "").lower().endswith(".zip"):
         raise HTTPException(422, "Upload a .zip with images/ and labels.csv")

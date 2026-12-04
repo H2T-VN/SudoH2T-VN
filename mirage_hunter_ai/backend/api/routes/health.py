@@ -3,6 +3,7 @@ import os
 from pathlib import Path
 
 from fastapi import APIRouter, Request
+from fastapi.responses import FileResponse
 
 from api import config
 from api.schemas import HealthData
@@ -43,7 +44,7 @@ def _cpu() -> str:
     try:
         load = os.getloadavg()[0]
         return f"{os.cpu_count()} cores, load {load:.2f}"
-    except OSError:
+    except (AttributeError, OSError):
         return f"{os.cpu_count()} cores"
 
 
@@ -60,5 +61,8 @@ def health(request: Request) -> HealthData:
 
 
 @router.get("/", include_in_schema=False)
-def root() -> dict:
+def root():
+    frontend = os.environ.get("MIRAGEHUNTER_FRONTEND_DIR")
+    if frontend and (index := Path(frontend) / "index.html").is_file():
+        return FileResponse(index, headers={"Cache-Control": "no-cache"})
     return {"service": "miragehunter-backend", "version": config.VERSION, "health": "/health", "docs": "/docs"}

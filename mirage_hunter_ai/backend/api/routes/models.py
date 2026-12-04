@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends, File, Form, HTTPException, Request, Uplo
 from fastapi.concurrency import run_in_threadpool
 
 from api import config, registry, upload
-from api.routes.deps import require_admin
+from api.routes.deps import require_admin, require_demo_operator
 from api.schemas import ModelRecord
 
 router = APIRouter(tags=["models"])
@@ -27,7 +27,7 @@ def list_models():
     return registry.list_models()
 
 
-@router.post("/models", response_model=ModelRecord, status_code=201)
+@router.post("/models", response_model=ModelRecord, status_code=201, dependencies=[Depends(require_demo_operator)])
 async def upload_model(request: Request, file: UploadFile = File(...), name: str | None = Form(default=None),
                        description: str | None = Form(default=None)):
     filename = (file.filename or "").lower()

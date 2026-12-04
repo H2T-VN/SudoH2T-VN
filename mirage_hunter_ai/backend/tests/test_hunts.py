@@ -47,6 +47,17 @@ def test_unknown_hunt_404(client):
         assert method(f"/api/hunts/nope{path}").status_code == 404
 
 
+def test_public_demo_limits_uploads_and_review(client, monkeypatch):
+    monkeypatch.setenv("MIRAGEHUNTER_PUBLIC_DEMO", "1")
+    for resource in ("models", "datasets"):
+        invalid_file = {"file": ("example.zip", b"not a ZIP", "application/zip")}
+        assert client.post(f"/api/{resource}", files=invalid_file).status_code == 403
+        assert client.post(f"/api/{resource}", files=invalid_file,
+                           headers={"Authorization": "Bearer secret-token"}).status_code == 422
+    assert client.post("/api/hunts/other/failures/1/review", json={"decision": "preserved"}).status_code == 403
+    assert client.post("/api/hunts", json=hunt_body()).status_code == 202
+
+
 def test_cancel_running_job(client, monkeypatch):
     monkeypatch.setenv("FAKE_RUNNER_MODE", "slow")
     job_id = client.post("/api/hunts", json=hunt_body()).json()["job_id"]

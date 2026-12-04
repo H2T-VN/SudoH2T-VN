@@ -1,9 +1,10 @@
 import uuid
 
-from fastapi import APIRouter, HTTPException, Query, Request
+from fastapi import APIRouter, Depends, HTTPException, Query, Request
 from fastapi.responses import JSONResponse
 
 from api import config, registry, review, serialization, store
+from api.routes.deps import require_demo_operator
 from api.schemas import HuntCreateRequest, HuntResults, HuntRun, ReviewRequest
 
 router = APIRouter(tags=["hunts"])
@@ -33,8 +34,11 @@ def create_hunt(body: HuntCreateRequest, request: Request):
         raise _invalid("model_id", "Unknown model")
     if not model["approved"]:
         raise _invalid("model_id", f"Model is not approved for hunts ({model['status']})")
-    if registry.get_dataset_row(body.dataset_id) is None:
+    dataset = registry.get_dataset_row(body.dataset_id)
+    if dataset is None:
         raise _invalid("dataset_id", "Unknown dataset")
+    if config.public_demo() and (model["source"] != "demo" or dataset["source"] != "demo"):
+        raise HTTPException(403, "The public demo uses the reviewed demo model and dataset")
     if not registry.is_compatible(body.model_id, body.dataset_id):
         raise _invalid("dataset_id", "Dataset labels are not a subset of the model's class names")
     job_id = uuid.uuid4().hex
@@ -106,7 +110,7 @@ def get_trials(job_id: str, offset: int = Query(0, ge=0), limit: int = Query(20,
     return JSONResponse(content=page, headers={"X-Total-Count": str(len(trials))})
 
 
-@router.post("/hunts/{job_id}/failures/{failure_id}/review")
+@router.post("/hunts/{job_id}/failures/{failure_id}/review", dependencies=[Depends(require_demo_operator)])
 def review_failure(job_id: str, failure_id: str, body: ReviewRequest):
     job = _job_or_404(job_id)
     result = review.load_result(job)

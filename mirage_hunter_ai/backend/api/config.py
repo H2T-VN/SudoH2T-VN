@@ -52,6 +52,10 @@ def admin_token() -> str | None:
     return os.environ.get("ADMIN_TOKEN") or None
 
 
+def public_demo() -> bool:
+    return os.environ.get("MIRAGEHUNTER_PUBLIC_DEMO", "").lower() in {"1", "true"}
+
+
 def max_concurrent_jobs() -> int:
     return max(1, int(os.environ.get("MAX_CONCURRENT_JOBS", "1")))
 

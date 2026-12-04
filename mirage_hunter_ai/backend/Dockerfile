@@ -1,5 +1,14 @@
 # Build from the folder that contains ai-service/ and backend/:
-#   docker build -f backend/Dockerfile -t miragehunter-backend .
+#   docker build -f backend/Dockerfile -t miragehunter .
+FROM node:24-bookworm-slim AS frontend
+
+WORKDIR /frontend
+COPY frontend_new/package.json frontend_new/package-lock.json ./
+RUN npm ci --no-audit --no-fund
+COPY frontend_new/ .
+ENV VITE_USE_MOCK=false
+RUN npm run build
+
 FROM python:3.12-slim
 
 ENV PYTHONDONTWRITEBYTECODE=1 \
@@ -7,6 +16,8 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     MIRAGEHUNTER_DATA_DIR=/data \
     MIRAGEHUNTER_ARTIFACT_DIR=/data/demo/model \
     MIRAGEHUNTER_DATASET_DIR=/data/demo/dataset \
+    MIRAGEHUNTER_FRONTEND_DIR=/srv/frontend \
+    MIRAGEHUNTER_PUBLIC_DEMO=1 \
     PORT=8000
 
 WORKDIR /srv
@@ -15,6 +26,7 @@ COPY ai-service/app ai-service/app
 COPY backend/pyproject.toml backend/pyproject.toml
 COPY backend/api backend/api
 COPY backend/scripts backend/scripts
+COPY --from=frontend /frontend/dist /srv/frontend
 RUN pip install --no-cache-dir ./ai-service ./backend
 
 WORKDIR /srv/backend

@@ -21,24 +21,5 @@ services:
       # - ${DEMO_DATA_DIR:-../demo-data}/model:/data/demo/model:ro
       # - ${DEMO_DATA_DIR:-../demo-data}/dataset:/data/demo/dataset:ro
 
-  frontend:
-    build:
-      context: ./frontend
-      args:
-        VITE_API_BASE_URL: /api
-        VITE_API_TIMEOUT_MS: ${VITE_API_TIMEOUT_MS:-5000}
-    ports:
-      - "3000:80"
-    depends_on:
-      backend:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD", "wget", "--spider", "--quiet", "http://127.0.0.1/health"]
-      interval: 10s
-      timeout: 5s
-      retries: 6
-      start_period: 5s
-
-
 volumes:
   backend-data:

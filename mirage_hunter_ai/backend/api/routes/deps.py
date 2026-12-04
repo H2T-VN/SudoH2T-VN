@@ -11,3 +11,8 @@ def require_admin(authorization: str | None = Header(default=None)) -> None:
     supplied = (authorization or "").removeprefix("Bearer ").strip()
     if not expected or not supplied or not hmac.compare_digest(supplied.encode(), expected.encode()):
         raise HTTPException(status_code=403, detail="Forbidden")
+
+
+def require_demo_operator(authorization: str | None = Header(default=None)) -> None:
+    if config.public_demo():
+        require_admin(authorization)
