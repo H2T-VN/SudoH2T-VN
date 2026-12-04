@@ -45,3 +45,7 @@ Open `http://localhost:8000/`. The frontend and FastAPI run on the same origin. 
 Kiro IDE contributed the AI specs, steering, code review and edge-case tests. The backend has a Hunt API spec and a Kiro hook journal. [Evidence and attribution](.kiro/README.md)
 
 PneumoScore ONNX parity and YOLOv8n-OBB inference are separate extension experiments. [Existing-work disclosure](mirage_hunter_ai/docs/existing-work-disclosure.md)
+
+## License
+
+MirageHunter's original source code and documentation are available under the [MIT License](LICENSE). Third-party dependencies, datasets, model weights and assets retain their respective terms.

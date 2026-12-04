@@ -7,7 +7,7 @@
 - **Category** — Frankenstein
 - **Tagline** — Find reproducible image-classification failures before deployment.
 - **Built with** — React, TypeScript, Vite, FastAPI, SQLite, Python, ONNX Runtime, Optuna, NumPy, Pillow, Kaggle and Kiro IDE.
-- **Source** — [Public GitHub integration branch](https://github.com/H2T-VN/SudoH2T-VN/tree/kiroween-submission).
+- **Source** — [Public GitHub integration branch](https://github.com/H2T-VN/SudoH2T-VN/tree/kiroween-submission) with the [MIT License](../../LICENSE).
 - **Try it out** — Use the public URL after the [Render acceptance checks](RENDER.md) pass.
 - **Video** — Add the public YouTube URL of the real walkthrough. See [recording plan](DEMO_VIDEO.md).
 
@@ -46,7 +46,7 @@ Imagenette, Torchvision and other standard dependencies are external resources. 
 
 ## Before final submission
 
-- Confirm the public GitHub repo displays the team-approved open-source license and root `.kiro/`.
+- Confirm GitHub displays the MIT License and the submitted source tree contains root `.kiro/`.
 - Verify the deployed app and the public YouTube URL in a signed-out browser.
 - To enter the student bonus, collect each eligible student's school, degree, year, academic email and LinkedIn profile. Enter their details only in the relevant Devpost fields.
 - Have the authorized team representative review the entry and submit it before the deadline.
