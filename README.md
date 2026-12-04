@@ -5,6 +5,7 @@ MirageHunter helps engineers evaluate trained ONNX image classifiers before depl
 **Kiroween 2026 · Frankenstein · Team H2T**
 
 - [Open the live demo](https://miragehunter-kiroween.onrender.com/)
+- [Watch the demo video on YouTube](https://www.youtube.com/watch?v=T2NCeALL0nE)
 - [Devpost submission draft](docs/submission/DEVPOST.md)
 - [Render deployment and acceptance checks](docs/submission/RENDER.md)
 - [Recorded demo walkthrough and timestamps](docs/submission/DEMO_VIDEO.md)

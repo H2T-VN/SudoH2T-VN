@@ -9,7 +9,7 @@
 - **Built with** — React, TypeScript, Vite, FastAPI, SQLite, Python, ONNX Runtime, Optuna, NumPy, Pillow, Kaggle and Kiro IDE.
 - **Source** — [Public GitHub repository](https://github.com/H2T-VN/SudoH2T-VN) with the submission on `main` and the [MIT License](../../LICENSE).
 - **Try it out** — [Live MirageHunter demo](https://miragehunter-kiroween.onrender.com/). MobileNet, the 92-image baseline, the full 30-query Hybrid run and its evidence were verified on the public deployment.
-- **Video** — Add the public YouTube URL of the edited 2:56 walkthrough. See [video chapters](DEMO_VIDEO.md).
+- **Video** — [MirageHunter AI | Kiroween 2026 Demo | Team H2T](https://www.youtube.com/watch?v=T2NCeALL0nE) (public, 2:56). See [video chapters](DEMO_VIDEO.md).
 
 ## Inspiration
 

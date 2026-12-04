@@ -1,6 +1,6 @@
 # Demo video walkthrough
 
-The edited recording runs **2:56**. It shows the local own-model workflow, a separate MobileNet sample hunt, and the English Kiro evidence. The public Render app runs the MobileNet sample. See the [local setup](../../README.md#run-locally) to try the model registration workflow.
+The edited recording runs **2:56**. It shows the local own-model workflow, a separate MobileNet sample hunt, and the English Kiro evidence. The public Render app runs the MobileNet sample. See the [local setup](../../README.md#run-locally) to try the model registration workflow. [Watch the recording on YouTube](https://www.youtube.com/watch?v=T2NCeALL0nE)
 
 - **0:00** — Introduce MirageHunter and open **Test your own model**.
 - **0:39** — Register the PneumoScore ResNet18-ECA ONNX bundle and select the newly registered model.
