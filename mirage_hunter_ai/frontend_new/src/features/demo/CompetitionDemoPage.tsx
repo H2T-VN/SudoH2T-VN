@@ -51,7 +51,10 @@ function StartHunt({ onStart }: { onStart: (runId: string) => void }) {
     : approved.find((item) => item.source === "demo");
 
   return <section className={styles.card}>
-    <h2>Run a hunt</h2>
+    <div className={styles.row}>
+      <h2>Run a hunt</h2>
+      {!localUpload ? <a href="https://github.com/H2T-VN/SudoH2T-VN/blob/main/docs/submission/OWN_MODEL.md">Test your own model locally</a> : null}
+    </div>
     {localUpload ? <div className={styles.mode} role="group" aria-label="Model source">
       <button type="button" aria-pressed={mode === "own"} onClick={() => setMode("own")}>Test your own model</button>
       <button type="button" aria-pressed={mode === "sample"} onClick={() => setMode("sample")}>Use sample model</button>

@@ -37,6 +37,8 @@ Accuracy on clean images and robustness under transformations answer different q
 
 ## Testing instructions
 
+The hosted demo requires no login and uses MobileNetV3-Small. The upload workflow in the video runs locally from the same source. Follow [Test your own model locally](OWN_MODEL.md) for a loopback-only test build and two public bundles you can register through the browser.
+
 1. Open the web app and confirm that MobileNetV3-Small and the reviewed 92-image Imagenette subset load.
 2. Select **Hybrid**, leave the budget at **30** and the seed at **2026**, then start a hunt.
 3. Wait for **Completed**. Review clean accuracy, candidate counts and any available before/after images.
